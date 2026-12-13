@@ -83,8 +83,8 @@ Images are optional; each case study can have a cover image and inline images.
 
 ## Visual design (v1)
 
-- **Background** off-white (`#FAFAF7`), **text** near-black (`#111111`), **muted text** grey (`#6B6B6B`), **hairline borders** (`#E5E5E0`), **one accent** muted ink blue (`#2F4AE0`) used only for links on hover and focus.
-- **Type:** one sans-serif, Inter (via `next/font`), as the starting point. A display face from Free Faces can be swapped in later through the token. Large, tight headings; body at 17–18px with comfortable line height.
+- **Colours: black and white only.** Background white (`#FFFFFF`), text black (`#0A0A0A`), muted text grey (`#6E6E73`), hairline borders light grey (`#E5E5EA`). No accent colour: links are marked by underline, and hover/focus darken the underline.
+- **Type:** Apple's system font through the system font stack (`-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text"`), so Apple devices render SF Pro natively. Inter (via `next/font`) is the fallback for Windows, Android and Linux, then `system-ui, sans-serif`. SF Pro is not bundled or self-hosted, because Apple's licence does not allow it on the web. Large, tight headings; body at 17px with comfortable line height. A display face from Free Faces can still be swapped in later through the token.
 - **Layout:** narrow reading column (about 680px) for text, wider column (about 1100px) for lists; generous vertical spacing; thin rules between list rows instead of cards.
 - **Interaction:** link underlines and colour change on hover only. Nothing moves.
 
@@ -105,7 +105,7 @@ Images are optional; each case study can have a cover image and inline images.
 
 ## My calls (the owner can change these)
 
-- Colours, Inter, and the column widths above.
+- Inter as the non-Apple fallback, the exact greys, and the column widths above.
 - Nav order: Work, About, Experience, Contact. "Resume" lives on Experience and Contact rather than in the nav.
 - Home shows 3 featured case studies, chosen with `featured: true`.
 - The MDX loader (`next-mdx-remote` or `@next/mdx`), and how frontmatter is validated, are left to the builder.
