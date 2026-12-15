@@ -235,19 +235,25 @@
 [data-intro] .intro {
   display: flex;
 }
-.intro-word {
-  position: absolute;
-  visibility: hidden;
-  font-size: clamp(56px, 10vw, 140px);
+.intro-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 6vw;
+  text-align: center;
+}
+.intro-count {
+  font-size: clamp(34px, 11vw, 160px);
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.intro-word:first-child {
-  visibility: visible;
-}
-.intro-name {
-  font-weight: 600;
-  letter-spacing: -0.045em;
+.intro-label {
+  font-size: clamp(20px, 2.4vw, 30px);
+  opacity: 0.7;
 }
 
 /* Headings: each word rises out of its own hidden slot, one after another. */

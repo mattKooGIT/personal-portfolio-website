@@ -18,8 +18,6 @@ export const site = {
   // The home page shows the title as this lead plus a word that rotates between roles.
   titleLead: "Aspiring Product",
   roles: ["Strategist", "Designer"],
-  // The first-visit loader flickers through these before landing on the name.
-  loaderRoles: ["Strategist", "Designer", "Builder", "Athlete"],
   intro:
     "Business student specialized in how technology makes teams work better. Now bringing that to product *strategy* and *design*.",
   aboutTeaser: "Athlete. Adventurer. Achiever.",

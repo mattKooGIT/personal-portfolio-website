@@ -6,6 +6,7 @@ import { RiseWords } from "@/components/rise-words";
 import { site } from "@/content/site";
 import { INTRO_KEY, introInitScript } from "@/lib/intro";
 import { slideDirection } from "@/lib/slide";
+import { randomTokenCount, TOKEN_RANGE } from "@/lib/tokens";
 
 const html = () => document.documentElement;
 
@@ -44,13 +45,30 @@ describe("intro start-up script", () => {
 });
 
 describe("IntroLoader", () => {
-  it("flickers through the four roles, then the name", () => {
-    expect(site.loaderRoles).toEqual(["Strategist", "Designer", "Builder", "Athlete"]);
+  it("counts tokens used, with no name or logo", () => {
     const { container } = render(<IntroLoader />);
     const overlay = container.firstElementChild as HTMLElement;
     expect(overlay).toHaveAttribute("aria-hidden", "true");
-    const words = [...overlay.querySelectorAll("[data-intro-word]")].map((el) => el.textContent);
-    expect(words).toEqual([...site.loaderRoles, site.name]);
+    expect(overlay).toHaveTextContent("How many tokens used so far.");
+    expect(overlay.querySelector("[data-intro-count]")).not.toBeNull();
+    expect(overlay).not.toHaveTextContent(site.name);
+  });
+});
+
+describe("randomTokenCount", () => {
+  it("is always a whole number in the billions", () => {
+    expect(randomTokenCount(() => 0)).toBe(TOKEN_RANGE[0]);
+    expect(randomTokenCount(() => 0.999999)).toBeLessThan(TOKEN_RANGE[1]);
+    for (let i = 0; i < 50; i++) {
+      const n = randomTokenCount();
+      expect(Number.isInteger(n)).toBe(true);
+      expect(n).toBeGreaterThanOrEqual(1_000_000_000);
+    }
+  });
+
+  it("gives a different number on different loads", () => {
+    const seen = new Set(Array.from({ length: 20 }, () => randomTokenCount()));
+    expect(seen.size).toBeGreaterThan(1);
   });
 });
 
