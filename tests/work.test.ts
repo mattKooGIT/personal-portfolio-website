@@ -11,6 +11,8 @@ import {
 const FIX = path.join(__dirname, "fixtures/work");
 const BAD = path.join(__dirname, "fixtures/work-bad");
 const MISMATCH = path.join(__dirname, "fixtures/work-mismatch");
+const TYPO = path.join(__dirname, "fixtures/work-typo");
+const NOYEAR = path.join(__dirname, "fixtures/work-noyear");
 
 describe("case study loader", () => {
   it("returns all case studies sorted by order", () => {
@@ -48,6 +50,14 @@ describe("case study loader", () => {
 
   it("fails with the file named when slug differs from the filename", () => {
     expect(() => getAllCaseStudies(MISMATCH)).toThrow(/mismatch\.mdx/);
+  });
+
+  it("fails on a misspelled field instead of ignoring it", () => {
+    expect(() => getAllCaseStudies(TYPO)).toThrow(/typo\.mdx[\s\S]*Repo/);
+  });
+
+  it("fails when year is left empty", () => {
+    expect(() => getAllCaseStudies(NOYEAR)).toThrow(/noyear\.mdx[\s\S]*year/);
   });
 
   it("loads the site's real case studies without errors", () => {

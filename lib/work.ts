@@ -3,21 +3,22 @@ import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 
-const frontmatterSchema = z.object({
+// strictObject: a misspelled key (e.g. "Repo:") fails instead of being ignored.
+const frontmatterSchema = z.strictObject({
   title: z.string().min(1),
   slug: z.string().min(1),
   summary: z.string().min(1),
   role: z.string().min(1),
   discipline: z.string().min(1),
   context: z.string().min(1),
-  year: z.coerce.string().min(1),
+  year: z.union([z.string().min(1), z.number()]).transform(String),
   team: z.string().min(1),
   tags: z.array(z.string()),
   featured: z.boolean(),
   order: z.number(),
   cover: z.string().optional(),
   repo: z.url().optional(),
-  quick: z.object({
+  quick: z.strictObject({
     whyItMattered: z.string().min(1),
     whatIDid: z.string().min(1),
     theCall: z.string().min(1),

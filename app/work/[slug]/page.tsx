@@ -45,6 +45,15 @@ export default async function CaseStudyPage({ params }: Props) {
         <h1 className="mt-3 text-5xl md:text-7xl">{study.title}</h1>
         <p className="mt-6 max-w-reading text-xl text-muted">{study.summary}</p>
 
+        {study.cover && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={study.cover}
+            alt={`Cover image for ${study.title}`}
+            className="mt-16 w-full border border-line"
+          />
+        )}
+
         <dl className="mt-16 grid grid-cols-2 gap-6 border-y border-line py-8 md:grid-cols-5">
           {facts.map(([label, value]) => (
             <div key={label}>

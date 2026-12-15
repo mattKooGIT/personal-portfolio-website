@@ -14,7 +14,7 @@ Then open http://localhost:3000.
 ## Edit the content
 
 - **Name, intro, experience, skills, education, links:** `content/site.ts`
-- **Case studies:** one MDX file per project in `content/work/`. Copy an existing one, change the frontmatter (the block between the `---` lines), and set `slug` to the file name without `.mdx`. Set `featured: true` to show it on the home page (up to 3, ordered by `order`). Add `repo:` with a GitHub URL to show a "View on GitHub" link.
+- **Case studies:** one MDX file per project in `content/work/`. Copy an existing one, change the frontmatter (the block between the `---` lines), and set `slug` to the file name without `.mdx`. Set `featured: true` to show it on the home page (up to 3, ordered by `order`). Add `repo:` with a GitHub URL to show a "View on GitHub" link, and `cover:` with an image path (e.g. `/work/my-project.png`, saved in `public/work/`) to show a cover image. A misspelled field name stops the build with a message naming the file and field.
 - **Resume:** replace `public/resume.pdf`.
 - **Fonts and colours:** the design tokens at the top of `app/globals.css`.
 

@@ -1,8 +1,14 @@
 import type { MDXComponents } from "mdx/types";
 
-/** How Markdown in case studies renders. Headings in the body start at h2. */
+/** How Markdown in case studies renders. The page title is the only h1, so a
+ * `#` heading in the body is shown as a section heading (h2). */
+const SectionHeading = (props: React.ComponentProps<"h2">) => (
+  <h2 className="mb-4 mt-16 text-2xl md:text-3xl" {...props} />
+);
+
 export const mdxComponents: MDXComponents = {
-  h2: (props) => <h2 className="mb-4 mt-16 text-2xl md:text-3xl" {...props} />,
+  h1: SectionHeading,
+  h2: SectionHeading,
   h3: (props) => <h3 className="mb-3 mt-10 text-xl" {...props} />,
   p: (props) => <p className="mt-4" {...props} />,
   ul: (props) => <ul className="mt-4 list-disc space-y-2 pl-5" {...props} />,

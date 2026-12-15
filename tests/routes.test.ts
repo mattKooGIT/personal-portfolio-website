@@ -73,6 +73,11 @@ describe("work pages", () => {
     expect(main(design())).not.toContain("github.com/");
   });
 
+  it("shows the cover image when a case study has one", () => {
+    expect(main(design())).toMatch(/<img[^>]*src="\/work\/placeholder-cover\.svg"/);
+    expect(main(strategy())).not.toContain("<img");
+  });
+
   it("shows only the neighbours that exist", () => {
     expect(main(strategy())).toContain("Next");
     expect(main(strategy())).not.toContain("Previous");
