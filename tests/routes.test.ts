@@ -66,8 +66,8 @@ describe("top-level pages", () => {
     expect(html).toContain('href="/work/placeholder-strategy"');
   });
 
-  it("experience links to the resume", () => {
-    expect(main(page("experience"))).toContain('href="/resume.pdf"');
+  it("experience leaves the resume to the nav", () => {
+    expect(main(page("experience"))).not.toContain('href="/resume.pdf"');
   });
 
   it("has a resume PDF and a not-found page", () => {

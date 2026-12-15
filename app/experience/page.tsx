@@ -14,14 +14,7 @@ export default function ExperiencePage() {
   return (
     <PageSlide>
       <Container className="pt-20 md:pt-32">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <RiseWords
-            as="h1"
-            text="Experience"
-            className="text-5xl md:text-6xl"
-          />
-          <a href={site.resumeHref}>Download resume</a>
-        </div>
+        <RiseWords as="h1" text="Experience" className="text-5xl md:text-6xl" />
 
         <section aria-labelledby="work-history" className="mt-16">
           <SectionLabel id="work-history">Work</SectionLabel>
