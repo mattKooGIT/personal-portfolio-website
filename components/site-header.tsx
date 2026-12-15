@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { Container } from "./container";
+import { MkMark } from "./mk-mark";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { navItems } from "./nav-items";
@@ -10,8 +11,8 @@ export function SiteHeader() {
   return (
     <header className="relative">
       <Container className="flex items-center gap-6 py-6">
-        <SlideLink href="/" className="mr-auto font-medium no-underline">
-          {site.name}
+        <SlideLink href="/" aria-label={site.name} className="mr-auto no-underline">
+          <MkMark />
         </SlideLink>
         <nav aria-label="Main">
           <ul className="hidden gap-8 text-[15px] md:flex">

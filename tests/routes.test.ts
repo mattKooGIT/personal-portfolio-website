@@ -37,6 +37,15 @@ describe("top-level pages", () => {
     );
   });
 
+  it("uses an MK mark, labelled with the name, as the home link", () => {
+    const html = page("about");
+    const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    const home = header.match(/<a[^>]*href="\/"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
+    expect(home).toContain('aria-label="Matthew Koo"');
+    expect(home).toContain('class="mk-mark');
+    expect(home).not.toMatch(/>Matthew Koo</);
+  });
+
   it("swaps the Contact page for a Resume link in the nav", () => {
     const html = page("index");
     const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
