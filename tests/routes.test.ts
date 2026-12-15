@@ -43,6 +43,8 @@ describe("top-level pages", () => {
     const home = header.match(/<a[^>]*href="\/"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
     expect(home).toContain('aria-label="Matthew Koo"');
     expect(home).toContain('class="mk-mark');
+    expect(home).toMatch(/<span[^>]*class="mk-text[^"]*"[^>]*>MK<\/span>/);
+    expect(home).not.toContain("<polygon");
     expect(home).not.toMatch(/>Matthew Koo</);
   });
 

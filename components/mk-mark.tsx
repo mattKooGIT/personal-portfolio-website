@@ -1,20 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useSyncExternalStore } from "react";
-
-// MK monogram, drawn as solid shapes on a 196 × 120 grid.
-const SHAPES = [
-  "0,120 0,0 28,0 50,54 72,0 100,0 100,120 76,120 76,50 59,92 41,92 24,50 24,120", // M
-  "112,0 136,0 136,120 112,120", // K stem
-  "136,58 168,0 196,0 156,70 136,70", // K upper arm
-  "146,60 196,120 166,120 136,82", // K lower arm
-];
-const VIEWBOX = "0 0 196 120";
-const MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" width="784" height="480">${SHAPES.map(
-  (p) => `<polygon points="${p}" fill="#000"/>`,
-).join("")}</svg>`;
-const MARK_URL = `data:image/svg+xml;utf8,${encodeURIComponent(MARK_SVG)}`;
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const prefersReducedMotion = () => window.matchMedia(REDUCE).matches;
@@ -30,37 +17,78 @@ const LiquidMetal = dynamic(
   { ssr: false },
 );
 
+/** Draws "MK" in the given element's font onto a canvas, as a PNG data URL for the shader. */
+function drawMark(el: HTMLElement): string {
+  const style = getComputedStyle(el);
+  const size = 400;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d")!;
+  const font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
+  const tracking =
+    style.letterSpacing === "normal"
+      ? "0px"
+      : `${(parseFloat(style.letterSpacing) / parseFloat(style.fontSize)) * size}px`;
+  ctx.font = font;
+  ctx.letterSpacing = tracking;
+  const m = ctx.measureText("MK");
+  const pad = size * 0.06;
+  canvas.width = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight + pad * 2);
+  canvas.height = Math.ceil(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent + pad * 2);
+  // Resizing the canvas resets its state, so set the font again before drawing.
+  ctx.font = font;
+  ctx.letterSpacing = tracking;
+  ctx.fillStyle = "#000";
+  ctx.fillText("MK", pad + m.actualBoundingBoxLeft, pad + m.actualBoundingBoxAscent);
+  return canvas.toDataURL("image/png");
+}
+
 /**
- * The header's home mark: a flat MK that becomes liquid chrome once the shader loads.
- * Visitors who prefer reduced motion keep the chrome look, standing still.
+ * The header's home mark: "MK" in the site's own font, which becomes liquid chrome once
+ * the fonts and the shader load. Visitors who prefer reduced motion keep the chrome, still.
  */
 export function MkMark() {
+  const textRef = useRef<HTMLSpanElement>(null);
+  const [image, setImage] = useState<string | null>(null);
   const still = useSyncExternalStore(subscribeMotion, prefersReducedMotion, () => false);
 
+  useEffect(() => {
+    let live = true;
+    document.fonts.ready.then(() => {
+      if (live && textRef.current) setImage(drawMark(textRef.current));
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
   return (
-    <span className="mk-mark relative inline-block h-[30px] w-[49px]">
-      <svg viewBox={VIEWBOX} className="absolute inset-0 h-full w-full" aria-hidden="true">
-        {SHAPES.map((p) => (
-          <polygon key={p} points={p} fill="currentColor" />
-        ))}
-      </svg>
-      <LiquidMetal
-        image={MARK_URL}
-        colorBack="#00000000"
-        colorTint="#ffffff"
-        shape="diamond"
-        repetition={2}
-        softness={0.1}
-        shiftRed={0.3}
-        shiftBlue={0.3}
-        distortion={0.07}
-        contour={0.4}
-        angle={70}
-        scale={1}
-        fit="contain"
-        speed={still ? 0 : 1}
-        className="mk-liquid absolute inset-0"
-      />
+    <span className="mk-mark relative inline-flex items-center">
+      <span
+        ref={textRef}
+        className="mk-text text-[32px] font-semibold leading-none tracking-[-0.045em]"
+        style={{ opacity: image ? 0 : 1 }}
+      >
+        MK
+      </span>
+      {image && (
+        <LiquidMetal
+          image={image}
+          colorBack="#00000000"
+          colorTint="#ffffff"
+          shape="diamond"
+          repetition={2}
+          softness={0.1}
+          shiftRed={0.3}
+          shiftBlue={0.3}
+          distortion={0.07}
+          contour={0.4}
+          angle={70}
+          scale={1}
+          fit="contain"
+          speed={still ? 0 : 1}
+          className="mk-liquid absolute -inset-y-[6%] -inset-x-[3%]"
+        />
+      )}
     </span>
   );
 }
