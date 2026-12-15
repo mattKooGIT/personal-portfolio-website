@@ -49,7 +49,7 @@ describe("IntroLoader", () => {
     const { container } = render(<IntroLoader />);
     const overlay = container.firstElementChild as HTMLElement;
     expect(overlay).toHaveAttribute("aria-hidden", "true");
-    expect(overlay).toHaveTextContent("How many tokens used so far.");
+    expect(overlay).toHaveTextContent("How many tokens I've used so far.");
     expect(overlay.querySelector("[data-intro-count]")).not.toBeNull();
     expect(overlay).not.toHaveTextContent(site.name);
   });

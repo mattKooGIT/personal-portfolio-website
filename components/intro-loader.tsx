@@ -68,7 +68,7 @@ export function IntroLoader() {
           0
         </span>
         <span data-intro-label className="intro-label font-serif italic">
-          How many tokens used so far.
+          How many tokens I&apos;ve used so far.
         </span>
       </div>
     </div>
