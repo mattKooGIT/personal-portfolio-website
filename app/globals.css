@@ -480,6 +480,29 @@
   opacity: 0.35;
 }
 
+/* Scrollbar: a thin grey line with no track. Chrome, Edge and Safari read the
+   ::-webkit-scrollbar rules; Firefox can't draw it this thin, so it gets its own thin bar. */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-fg);
+}
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-muted) transparent;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .carousel-card,
   .carousel-media video,

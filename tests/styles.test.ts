@@ -92,3 +92,15 @@ describe("work carousel", () => {
     expect(css).toMatch(/\.is-pinned \.carousel-card\[data-dim\][^{]*\{[^}]*opacity/);
   });
 });
+
+describe("scrollbar", () => {
+  it("is a thin line with no track in Chrome, Edge and Safari", () => {
+    expect(css).toMatch(/::-webkit-scrollbar\s*\{[^}]*width:\s*[1-6]px/);
+    expect(css).toMatch(/::-webkit-scrollbar-track\s*\{[^}]*background:\s*transparent/);
+    expect(css).toMatch(/::-webkit-scrollbar-thumb\s*\{[^}]*background:\s*var\(--color-/);
+  });
+
+  it("uses the thin native scrollbar in Firefox only", () => {
+    expect(css).toMatch(/@supports \(-moz-appearance: none\)\s*\{[^}]*scrollbar-width:\s*thin/);
+  });
+});
