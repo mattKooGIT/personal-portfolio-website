@@ -37,6 +37,13 @@ describe("top-level pages", () => {
     );
   });
 
+  it("uses the MK icon in the browser tab", () => {
+    const head = page("index").split("</head>")[0];
+    expect(head).toMatch(/<link rel="icon" href="\/icon\.png[^"]*"[^>]*type="image\/png"/);
+    expect(head).toMatch(/<link rel="apple-touch-icon" href="\/apple-icon\.png/);
+    expect(head).not.toContain("favicon.ico");
+  });
+
   it("uses an MK mark, labelled with the name, as the home link", () => {
     const html = page("about");
     const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
