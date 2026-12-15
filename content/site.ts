@@ -73,10 +73,5 @@ export const site = {
       credential: "BCom, Business Technology Management",
       years: "2022 – 2027",
     },
-    {
-      school: "University of Virginia",
-      credential: "Digital Product Management Certification",
-      years: "2026",
-    },
   ] satisfies Education[],
 };
