@@ -16,6 +16,14 @@ export function NavLink({
   onClick?: () => void;
 }) {
   const pathname = usePathname();
+  // Files like the resume PDF open in a new tab rather than sliding to a page.
+  if (/\.\w+$/.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener" className={className} onClick={onClick}>
+        {children}
+      </a>
+    );
+  }
   const current = pathname === href || pathname.startsWith(`${href}/`);
   return (
     <SlideLink

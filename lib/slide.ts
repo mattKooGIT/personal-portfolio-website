@@ -5,7 +5,7 @@ function rank(path: string): number {
   if (path === "/") return 0;
   if (path === "/work") return 1;
   if (path.startsWith("/work/")) return 1.5;
-  const order = ["/about", "/experience", "/contact"];
+  const order = ["/about", "/experience"];
   const i = order.indexOf(path);
   return i === -1 ? -1 : 2 + i;
 }

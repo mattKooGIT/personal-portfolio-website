@@ -75,8 +75,8 @@ describe("slideDirection", () => {
     ["/work", "/work/placeholder-design", "nav-forward"],
     ["/about", "/work", "nav-back"],
     ["/work/placeholder-design", "/work", "nav-back"],
-    ["/contact", "/", "nav-back"],
-    ["/experience", "/contact", "nav-forward"],
+    ["/experience", "/", "nav-back"],
+    ["/about", "/experience", "nav-forward"],
     ["/missing", "/about", "nav-forward"],
   ])("%s → %s slides %s", (from, to, dir) => {
     expect(slideDirection(from, to)).toBe(dir);

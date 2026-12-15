@@ -37,8 +37,16 @@ describe("MobileMenu", () => {
       "Work",
       "About",
       "Experience",
-      "Contact",
+      "Resume",
     ]);
+  });
+
+  it("opens the resume PDF in a new tab instead of sliding to a page", async () => {
+    const { user, button } = setup();
+    await user.click(button);
+    const resume = screen.getByRole("link", { name: "Resume" });
+    expect(resume).toHaveAttribute("href", "/resume.pdf");
+    expect(resume).toHaveAttribute("target", "_blank");
   });
 
   it("closes on Escape and returns focus to the button", async () => {

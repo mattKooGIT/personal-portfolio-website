@@ -19,12 +19,21 @@ function main(html: string): string {
 const countH1 = (html: string) => (html.match(/<h1[\s>]/g) ?? []).length;
 
 describe("top-level pages", () => {
-  it("home leaves contact links to the footer, which invites you to talk", () => {
+  it("keeps contact links in a small footer, stacked, with no Let's talk", () => {
     const html = page("index");
-    expect(main(html)).not.toMatch(/Let(&#x27;|&apos;|')s talk/);
+    expect(html).not.toMatch(/Let(&#x27;|&apos;|')s talk/);
     const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
-    expect(footer).toMatch(/Let(&#x27;|&apos;|')s talk/);
     expect(footer).toContain("mailto:");
+    expect(footer).toContain('href="/resume.pdf"');
+    expect(footer).toMatch(/<ul class="[^"]*flex-col/);
+  });
+
+  it("swaps the Contact page for a Resume link in the nav", () => {
+    const html = page("index");
+    const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
+    expect(header).toMatch(/href="\/resume\.pdf"[^>]*>Resume</);
+    expect(header).not.toContain('href="/contact"');
+    expect(fs.existsSync(path.join(APP, "contact.html"))).toBe(false);
   });
 
   it("plays the intro and rises headings on every page", () => {
@@ -35,7 +44,7 @@ describe("top-level pages", () => {
     }
   });
 
-  it.each(["index", "about", "experience", "contact"])("%s has exactly one h1", (route) => {
+  it.each(["index", "about", "experience"])("%s has exactly one h1", (route) => {
     expect(countH1(page(route))).toBe(1);
   });
 
@@ -48,9 +57,8 @@ describe("top-level pages", () => {
     expect(html).toContain('href="/work/placeholder-strategy"');
   });
 
-  it("experience and contact link to the resume", () => {
+  it("experience links to the resume", () => {
     expect(main(page("experience"))).toContain('href="/resume.pdf"');
-    expect(main(page("contact"))).toContain('href="/resume.pdf"');
   });
 
   it("has a resume PDF and a not-found page", () => {

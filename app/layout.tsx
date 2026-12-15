@@ -3,9 +3,11 @@ import { Inter, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { IntroLoader } from "@/components/intro-loader";
 import { SiteHeader } from "@/components/site-header";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { site } from "@/content/site";
 import { introInitScript } from "@/lib/intro";
 import { themeInitScript } from "@/lib/theme";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 // Fallback for non-Apple devices; Apple devices use SF Pro from the system.
@@ -46,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-dvh flex flex-col">
         <IntroLoader />
+        <SmoothScroll />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:z-10 focus:bg-bg focus:px-3 focus:py-2"
