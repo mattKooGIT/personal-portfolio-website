@@ -1,5 +1,5 @@
 // Everything about you that isn't a case study lives here.
-// Replace every [bracketed] placeholder with your own words.
+// Edit these to update the site.
 
 export type Job = {
   role: string;
@@ -19,37 +19,66 @@ export const site = {
   titleLead: "Aspiring Product",
   roles: ["Strategist", "Designer"],
   intro:
-    "[One or two sentences on what you do and how you think. For example: I find the real problem, then turn it into a decision a team can act on.]",
-  aboutTeaser: "[A short line about who you are outside the work.]",
-  currently: "[Currently: Role at Company. Previously: Role at Company.]",
-  email: "[you@example.com]",
+    "I turn business requirements into things teams can ship, from test plans and workflows to dashboards and products. I'm studying Business Technology Management at TMU and building Bankshot, a paper-trading game for NBA fans.",
+  aboutTeaser:
+    "Business Technology Management student at Toronto Metropolitan University, with a Digital Product Management certification from the University of Virginia.",
+  currently:
+    "Previously Software QA Intern and IT Systems Assistant at the Ontario Public Service. Now building Bankshot.",
+  email: "matthewkoo366@gmail.com",
   links: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/[your-handle]" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/mattkoo/" },
     { label: "GitHub", href: "https://github.com/mattKooGIT" },
   ] satisfies Link[],
   resumeHref: "/resume.pdf" as const,
   jobs: [
     {
-      role: "[Role]",
-      company: "[Company]",
-      start: "[2025]",
-      end: "Present",
-      summary: "[One line on what you owned and what changed because of it.]",
+      role: "Software QA Intern",
+      company: "Ontario Public Service",
+      start: "May 2025",
+      end: "Aug 2026",
+      summary:
+        "Turned business requirements into test scenarios across 8+ releases, cut post-release defects by 25%, and automated 10+ test cases with Selenium and Python, cutting manual test time by 60%.",
     },
     {
-      role: "[Role]",
-      company: "[Company]",
-      start: "[2024]",
-      end: "[2025]",
-      summary: "[One line on what you owned and what changed because of it.]",
+      role: "IT Systems Assistant",
+      company: "Ontario Public Service",
+      start: "May 2024",
+      end: "Aug 2024",
+      summary:
+        "Mapped onboarding and offboarding, co-designed an automated intake workflow in JIRA and Confluence that is still in use, and tested a licensing platform for Ontario colleges and universities.",
     },
   ] satisfies Job[],
   skills: [
-    { label: "Research", items: ["[User interviews]", "[Surveys]", "[Usability testing]"] },
-    { label: "Design", items: ["[Figma]", "[Prototyping]", "[Design systems]"] },
-    { label: "Strategy", items: ["[Problem framing]", "[Roadmapping]", "[Metrics]"] },
+    {
+      label: "Product & Delivery",
+      items: [
+        "Agile / Scrum",
+        "SDLC",
+        "Process improvement",
+        "Root-cause analysis",
+        "Stakeholder collaboration",
+        "Requirements & UAT",
+      ],
+    },
+    {
+      label: "Data & Tools",
+      items: ["Python", "SQL", "Power BI", "Excel", "Azure DevOps", "JIRA", "Confluence", "Visio"],
+    },
+    {
+      label: "AI & Automation",
+      items: ["Claude Code", "OpenAI", "Microsoft Copilot", "Selenium", "Automated testing"],
+    },
   ] satisfies SkillGroup[],
   education: [
-    { school: "[School]", credential: "[Degree, Program]", years: "[2022–2026]" },
+    {
+      school: "Toronto Metropolitan University",
+      credential: "BCom, Business Technology Management",
+      years: "2022 – 2027",
+    },
+    {
+      school: "University of Virginia",
+      credential: "Digital Product Management Certification",
+      years: "2026",
+    },
   ] satisfies Education[],
 };
