@@ -43,7 +43,7 @@ describe("case study loader", () => {
   });
 
   it("fails with the file and field named when frontmatter is invalid", () => {
-    expect(() => getAllCaseStudies(BAD)).toThrow(/bad\.mdx.*role/s);
+    expect(() => getAllCaseStudies(BAD)).toThrow(/bad\.mdx[\s\S]*role/);
   });
 
   it("fails with the file named when slug differs from the filename", () => {
