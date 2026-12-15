@@ -1,7 +1,7 @@
 import { Container } from "@/components/container";
 import { RotatingWord } from "@/components/rotating-word";
 import { SectionLabel } from "@/components/section-label";
-import { WorkCarousel } from "@/components/work-carousel";
+import { WorkList } from "@/components/work-list";
 import { site } from "@/content/site";
 import { getFeatured } from "@/lib/work";
 import { SlideLink } from "@/components/slide-link";
@@ -30,7 +30,20 @@ export default function Home() {
           <p className="mt-10 max-w-reading text-lg">{site.intro}</p>
         </Container>
 
-        <WorkCarousel items={featured} />
+        <Container>
+          <section aria-labelledby="selected-work">
+            <div className="flex items-baseline justify-between">
+              <SectionLabel id="selected-work">Selected work</SectionLabel>
+              <SlideLink href="/work" className="arrow-link text-[15px]">
+                <span className="nav-underline">View all</span>
+                <span aria-hidden="true" className="arrow">
+                  →
+                </span>
+              </SlideLink>
+            </div>
+            <WorkList items={featured} />
+          </section>
+        </Container>
 
         <Container className="mt-24 grid gap-16 md:grid-cols-2">
           <section aria-labelledby="home-about">
