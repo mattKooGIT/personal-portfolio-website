@@ -376,6 +376,10 @@
 .arrow-link:focus-visible .arrow {
   transform: translateX(4px);
 }
+.arrow-link:hover .arrow-down,
+.arrow-link:focus-visible .arrow-down {
+  transform: translateY(3px);
+}
 
 /* ---------- Home: work carousel ----------
    A swipeable row by default (phones, reduced motion, no JavaScript). On desktop

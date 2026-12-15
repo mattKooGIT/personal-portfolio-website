@@ -17,7 +17,11 @@ export async function SiteFooter() {
         <p>
           © {year} {site.name}
         </p>
-        <ul className="flex flex-col items-end gap-0.5">
+        <div className="flex items-end gap-6">
+          <h2 className="text-2xl font-semibold leading-none tracking-tight text-fg md:text-3xl">
+            Connect
+          </h2>
+          <ul className="flex flex-col items-end gap-0.5">
           <li>
             <a href={`mailto:${site.email}`} className="nav-underline inline-flex items-center gap-1.5 hover:text-fg">
               <MailIcon />
@@ -35,7 +39,8 @@ export async function SiteFooter() {
               </li>
             );
           })}
-        </ul>
+          </ul>
+        </div>
       </Container>
     </footer>
   );

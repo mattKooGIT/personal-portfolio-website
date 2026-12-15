@@ -28,10 +28,13 @@ describe("top-level pages", () => {
     expect(footer).not.toContain('href="/resume.pdf"');
     expect(footer).toMatch(/<ul class="[^"]*flex-col/);
     expect((footer.match(/<svg/g) ?? []).length).toBe(3);
+    expect(footer).toMatch(/<h2[^>]*>Connect<\/h2>/);
   });
 
-  it("has a Let's talk button under the intro that scrolls to the footer", () => {
-    expect(main(page("index"))).toMatch(/<a[^>]*href="#contact"[^>]*>[^<]*Let(&#x27;|&apos;|')s talk/);
+  it("has a Connect with me text link under the intro that scrolls to the footer", () => {
+    expect(main(page("index"))).toMatch(
+      /<a[^>]*href="#contact"[^>]*class="arrow-link[^"]*"[^>]*><span class="nav-underline">Connect with me</,
+    );
   });
 
   it("swaps the Contact page for a Resume link in the nav", () => {

@@ -31,11 +31,11 @@ export default function Home() {
           <p className="mt-10 max-w-reading text-lg text-muted">
             <Emphasis text={site.intro} />
           </p>
-          <a
-            href="#contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-[15px] font-medium text-bg no-underline transition-opacity hover:opacity-80"
-          >
-            Let&apos;s talk <span aria-hidden="true">↓</span>
+          <a href="#contact" className="arrow-link mt-8">
+            <span className="nav-underline">Connect with me</span>
+            <span aria-hidden="true" className="arrow arrow-down">
+              ↓
+            </span>
           </a>
         </Container>
 
