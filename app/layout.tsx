@@ -25,8 +25,9 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — ${site.title}`,
-    template: `%s — ${site.name}`,
+    // Each page's tab shows just its own name ("Home", "About", a case study's title).
+    default: site.name,
+    template: "%s",
   },
   description: `Portfolio of ${site.name}, ${site.title}.`,
 };

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { RotatingWord } from "@/components/rotating-word";
 import { SectionLabel } from "@/components/section-label";
@@ -8,6 +9,8 @@ import { SlideLink } from "@/components/slide-link";
 import { PageSlide } from "@/components/page-slide";
 import { RiseWords } from "@/components/rise-words";
 import { Emphasis } from "@/components/emphasis";
+
+export const metadata: Metadata = { title: "Home" };
 
 export default function Home() {
   const featured = getFeatured();

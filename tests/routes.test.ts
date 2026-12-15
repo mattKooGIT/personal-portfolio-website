@@ -37,6 +37,16 @@ describe("top-level pages", () => {
     );
   });
 
+  it.each([
+    ["index", "Home"],
+    ["about", "About"],
+    ["experience", "Experience"],
+    ["work", "Work"],
+    ["work/placeholder-strategy", "[Project title A]"],
+  ])("names the %s tab just %s", (route, title) => {
+    expect(page(route)).toContain(`<title>${title}</title>`);
+  });
+
   it("uses the MK icon in the browser tab", () => {
     const head = page("index").split("</head>")[0];
     expect(head).toMatch(/<link rel="icon" href="\/icon\.png[^"]*"[^>]*type="image\/png"/);
