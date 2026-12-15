@@ -19,11 +19,9 @@ export const site = {
   titleLead: "Aspiring Product",
   roles: ["Strategist", "Designer"],
   intro:
-    "I turn business requirements into things teams can ship, from test plans and workflows to dashboards and products. I'm studying Business Technology Management at TMU and building Bankshot, a paper-trading game for NBA fans.",
-  aboutTeaser:
-    "Business Technology Management student at Toronto Metropolitan University, with a Digital Product Management certification from the University of Virginia.",
-  currently:
-    "Previously Software QA Intern and IT Systems Assistant at the Ontario Public Service. Now building Bankshot.",
+    "[One or two sentences on what you do and how you think. For example: I find the real problem, then turn it into a decision a team can act on.]",
+  aboutTeaser: "[A short line about who you are outside the work.]",
+  currently: "[Currently: Role at Company. Previously: Role at Company.]",
   email: "matthewkoo366@gmail.com",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/mattkoo/" },

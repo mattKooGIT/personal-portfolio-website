@@ -55,7 +55,7 @@ export default function Home() {
           <SectionLabel id="home-contact">Let&apos;s talk</SectionLabel>
           <ul className="space-y-1">
             <li>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={`mailto:${site.email}`}>Email</a>
             </li>
             {linkedIn && (
               <li>
