@@ -15,6 +15,9 @@ export type Link = { label: string; href: string };
 export const site = {
   name: "Matthew Koo",
   title: "Aspiring Product Strategist and Designer",
+  // The home page shows the title as this lead plus a word that rotates between roles.
+  titleLead: "Aspiring Product",
+  roles: ["Strategist", "Designer"],
   intro:
     "[One or two sentences on what you do and how you think. For example: I find the real problem, then turn it into a decision a team can act on.]",
   aboutTeaser: "[A short line about who you are outside the work.]",

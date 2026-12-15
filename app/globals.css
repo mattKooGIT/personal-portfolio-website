@@ -16,6 +16,22 @@
     var(--font-inter), system-ui, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
 
+  --animate-rotate-in: rotate-in 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+  --animate-rotate-out: rotate-out 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+
+  @keyframes rotate-in {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+  @keyframes rotate-out {
+    to {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  }
+
   --container-reading: 680px;
   --container-wide: 1100px;
 }

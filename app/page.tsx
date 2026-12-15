@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
+import { RotatingWord } from "@/components/rotating-word";
 import { SectionLabel } from "@/components/section-label";
 import { WorkList } from "@/components/work-list";
 import { site } from "@/content/site";
@@ -13,7 +14,13 @@ export default function Home() {
     <>
       <Container className="pb-24 pt-20 md:pb-32 md:pt-32">
         <h1 className="text-5xl md:text-7xl">{site.name}</h1>
-        <p className="mt-4 font-serif text-[27px] italic text-muted md:text-[34px]">{site.title}</p>
+        <p className="mt-4 text-2xl text-muted md:text-3xl">
+          {site.titleLead}{" "}
+          <RotatingWord
+            words={site.roles}
+            className="font-serif text-[1.12em] italic leading-none text-fg"
+          />
+        </p>
         <p className="mt-10 max-w-reading text-lg">{site.intro}</p>
       </Container>
 
