@@ -19,13 +19,19 @@ function main(html: string): string {
 const countH1 = (html: string) => (html.match(/<h1[\s>]/g) ?? []).length;
 
 describe("top-level pages", () => {
-  it("keeps contact links in a small footer, stacked, with no Let's talk", () => {
+  it("keeps contact links in a small footer, stacked, each with an icon", () => {
     const html = page("index");
-    expect(html).not.toMatch(/Let(&#x27;|&apos;|')s talk/);
     const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
+    expect(footer).toMatch(/<footer[^>]*id="contact"/);
+    expect(footer).not.toMatch(/Let(&#x27;|&apos;|')s talk/);
     expect(footer).toContain("mailto:");
     expect(footer).not.toContain('href="/resume.pdf"');
     expect(footer).toMatch(/<ul class="[^"]*flex-col/);
+    expect((footer.match(/<svg/g) ?? []).length).toBe(3);
+  });
+
+  it("has a Let's talk button under the intro that scrolls to the footer", () => {
+    expect(main(page("index"))).toMatch(/<a[^>]*href="#contact"[^>]*>[^<]*Let(&#x27;|&apos;|')s talk/);
   });
 
   it("swaps the Contact page for a Resume link in the nav", () => {
