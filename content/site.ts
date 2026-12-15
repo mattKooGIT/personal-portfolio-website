@@ -23,7 +23,7 @@ export const site = {
   intro:
     "[One or two sentences on what you do and how you think. For example: I find the real problem, then turn it into a decision a team can act on.]",
   aboutTeaser: "Athlete. Adventurer. Achiever.",
-  currently: "[Currently: Role at Company. Previously: Role at Company.]",
+  currently: "Previously Software QA @ OPS",
   email: "matthewkoo366@gmail.com",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/mattkoo/" },

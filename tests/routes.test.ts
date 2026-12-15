@@ -24,7 +24,7 @@ describe("top-level pages", () => {
     expect(html).not.toMatch(/Let(&#x27;|&apos;|')s talk/);
     const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
     expect(footer).toContain("mailto:");
-    expect(footer).toContain('href="/resume.pdf"');
+    expect(footer).not.toContain('href="/resume.pdf"');
     expect(footer).toMatch(/<ul class="[^"]*flex-col/);
   });
 

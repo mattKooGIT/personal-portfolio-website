@@ -9,12 +9,12 @@ async function currentYear() {
 export async function SiteFooter() {
   const year = await currentYear();
   return (
-    <footer className="mt-32 border-t border-line">
-      <Container className="flex items-end justify-between gap-8 py-8 text-[14px] text-muted">
+    <footer className="mt-24 border-t border-line">
+      <Container className="flex items-end justify-between gap-6 py-5 text-[12px] text-muted">
         <p>
           © {year} {site.name}
         </p>
-        <ul className="flex flex-col items-end gap-1">
+        <ul className="flex flex-col items-end gap-0.5">
           <li>
             <a href={`mailto:${site.email}`} className="nav-underline hover:text-fg">
               Email
@@ -27,11 +27,6 @@ export async function SiteFooter() {
               </a>
             </li>
           ))}
-          <li>
-            <a href={site.resumeHref} className="nav-underline hover:text-fg">
-              Resume
-            </a>
-          </li>
         </ul>
       </Container>
     </footer>
