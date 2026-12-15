@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { site } from "@/content/site";
 import "./globals.css";
 
 // Fallback for non-Apple devices; Apple devices use SF Pro from the system.
@@ -12,10 +13,10 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "[Your name] — Product Designer & Strategist",
-    template: "%s — [Your name]",
+    default: `${site.name} — ${site.title}`,
+    template: `%s — ${site.name}`,
   },
-  description: "Portfolio of [Your name], Product Designer & Strategist.",
+  description: `Portfolio of ${site.name}, ${site.title}.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

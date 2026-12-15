@@ -13,8 +13,8 @@ export type Education = { school: string; credential: string; years: string };
 export type Link = { label: string; href: string };
 
 export const site = {
-  name: "[Your name]",
-  title: "Product Designer & Strategist",
+  name: "Matthew Koo",
+  title: "Aspiring Product Strategist and Designer",
   intro:
     "[One or two sentences on what you do and how you think. For example: I find the real problem, then turn it into a decision a team can act on.]",
   aboutTeaser: "[A short line about who you are outside the work.]",
