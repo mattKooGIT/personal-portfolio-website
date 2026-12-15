@@ -1,18 +1,18 @@
-import Link from "next/link";
 import { site } from "@/content/site";
 import { Container } from "./container";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { navItems } from "./nav-items";
 import { ThemeToggle } from "./theme-toggle";
+import { SlideLink } from "@/components/slide-link";
 
 export function SiteHeader() {
   return (
     <header className="relative">
       <Container className="flex items-center gap-6 py-6">
-        <Link href="/" className="mr-auto font-medium no-underline">
+        <SlideLink href="/" className="mr-auto font-medium no-underline">
           {site.name}
-        </Link>
+        </SlideLink>
         <nav aria-label="Main">
           <ul className="hidden gap-8 text-[15px] md:flex">
             {navItems.map((item) => (

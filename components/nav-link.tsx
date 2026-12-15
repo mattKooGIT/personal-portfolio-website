@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { SlideLink } from "./slide-link";
 import { usePathname } from "next/navigation";
 
 /** A nav link that marks itself as the current page (including sub-pages like /work/x). */
@@ -18,13 +18,13 @@ export function NavLink({
   const pathname = usePathname();
   const current = pathname === href || pathname.startsWith(`${href}/`);
   return (
-    <Link
+    <SlideLink
       href={href}
       aria-current={current ? "page" : undefined}
       className={className}
       onClick={onClick}
     >
       {children}
-    </Link>
+    </SlideLink>
   );
 }

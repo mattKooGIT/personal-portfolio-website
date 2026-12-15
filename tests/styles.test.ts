@@ -34,3 +34,43 @@ describe("link styles", () => {
     expect(rule).toContain("text-decoration-color: var(--color-muted)");
   });
 });
+
+describe("motion", () => {
+  it("rises heading words out of a mask", () => {
+    expect(css).toMatch(/\.rise-mask\s*\{[^}]*overflow:\s*(hidden|clip)/);
+    expect(css).toMatch(/\.rise-word\s*\{[^}]*animation:[^;]*rise/);
+  });
+
+  it("holds the words until the intro hands off", () => {
+    expect(css).toMatch(/\[data-intro="play"\][^{]*\.rise-word\s*\{[^}]*animation-play-state:\s*paused/);
+  });
+
+  it("only shows the intro overlay while it plays", () => {
+    expect(css).toMatch(/\.intro\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/\[data-intro\][^{]*\.intro\s*\{[^}]*display:\s*flex/);
+  });
+
+  it("slides pages forward and back", () => {
+    expect(css).toContain("::view-transition-old(.nav-forward)");
+    expect(css).toContain("::view-transition-new(.nav-back)");
+  });
+
+  it("turns all of it off for visitors who prefer reduced motion", () => {
+    const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
+    expect(reduced).toMatch(/\.rise-word[^{]*\{[^}]*animation:\s*none/);
+    expect(reduced).toMatch(/::view-transition-[^{]*\{[^}]*animation:\s*none/);
+  });
+});
+
+describe("hover effects", () => {
+  it("spotlights the project row under the cursor and fades the rest", () => {
+    expect(css).toMatch(/\.work-rows:hover\s*>\s*li:not\(:hover\)\s*\{[^}]*opacity/);
+    expect(css).toMatch(/\.work-row:hover \.work-title[^{]*\{[^}]*translateX/);
+    expect(css).toMatch(/\.work-row:hover \.work-arrow[^{]*\{[^}]*translateX/);
+  });
+
+  it("slides an underline under arrow links and nudges the arrow", () => {
+    expect(css).toMatch(/\.arrow-link:hover \.nav-underline::after[^{]*\{[^}]*scaleX\(1\)/);
+    expect(css).toMatch(/\.arrow-link:hover \.arrow[^{]*\{[^}]*translateX/);
+  });
+});

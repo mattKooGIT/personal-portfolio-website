@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
+import { IntroLoader } from "@/components/intro-loader";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
+import { introInitScript } from "@/lib/intro";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -36,9 +38,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: themeInitScript + introInitScript,
+          }}
+        />
       </head>
       <body className="min-h-dvh flex flex-col">
+        <IntroLoader />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:z-10 focus:bg-bg focus:px-3 focus:py-2"

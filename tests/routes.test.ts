@@ -19,6 +19,22 @@ function main(html: string): string {
 const countH1 = (html: string) => (html.match(/<h1[\s>]/g) ?? []).length;
 
 describe("top-level pages", () => {
+  it("home leaves contact links to the footer, which invites you to talk", () => {
+    const html = page("index");
+    expect(main(html)).not.toMatch(/Let(&#x27;|&apos;|')s talk/);
+    const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
+    expect(footer).toMatch(/Let(&#x27;|&apos;|')s talk/);
+    expect(footer).toContain("mailto:");
+  });
+
+  it("plays the intro and rises headings on every page", () => {
+    for (const route of ["index", "about", "work"]) {
+      const html = page(route);
+      expect(html).toContain('class="intro"');
+      expect(main(html)).toContain('class="rise-word"');
+    }
+  });
+
   it.each(["index", "about", "experience", "contact"])("%s has exactly one h1", (route) => {
     expect(countH1(page(route))).toBe(1);
   });

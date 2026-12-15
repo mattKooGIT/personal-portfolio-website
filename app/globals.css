@@ -12,7 +12,8 @@
   --color-muted: #6e6e73;
   --color-line: #e5e5ea;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
     var(--font-inter), system-ui, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
 
@@ -214,5 +215,168 @@
     .theme-switch-knob {
       transition: none;
     }
+  }
+}
+
+/* ---------- Motion: first-visit loader, rising headings, sliding pages ---------- */
+
+/* Loader overlay. The start-up script sets data-intro on <html> on the first page of a visit. */
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  cursor: pointer;
+}
+[data-intro] .intro {
+  display: flex;
+}
+.intro-word {
+  position: absolute;
+  visibility: hidden;
+  font-size: clamp(56px, 10vw, 140px);
+  line-height: 1;
+  white-space: nowrap;
+}
+.intro-word:first-child {
+  visibility: visible;
+}
+.intro-name {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+/* Headings: each word rises out of its own hidden slot, one after another. */
+.rise-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.rise-word {
+  display: inline-block;
+  animation: rise 0.85s cubic-bezier(0.16, 1, 0.3, 1)
+    calc(var(--i) * 60ms + 80ms) both;
+}
+/* Held at the start while the loader is up; released as it lifts. */
+[data-intro="play"] .rise-word {
+  animation-play-state: paused;
+}
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* Page changes: content slides left going forward along the nav, right going back.
+   The header and footer stay put. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.nav-forward) {
+  animation: slide-out-left 0.55s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+::view-transition-new(.nav-forward) {
+  animation: slide-in-right 0.55s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+::view-transition-old(.nav-back) {
+  animation: slide-out-right 0.55s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+::view-transition-new(.nav-back) {
+  animation: slide-in-left 0.55s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes slide-out-left {
+  to {
+    transform: translateX(-35%);
+    opacity: 0;
+  }
+}
+@keyframes slide-in-right {
+  from {
+    transform: translateX(35%);
+    opacity: 0;
+  }
+}
+@keyframes slide-out-right {
+  to {
+    transform: translateX(35%);
+    opacity: 0;
+  }
+}
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-35%);
+    opacity: 0;
+  }
+}
+
+/* Project rows: the row under the cursor stays sharp while the others fade back;
+   its title slides right and the arrow nudges forward. */
+.work-rows > li {
+  transition: opacity 0.3s ease;
+}
+@media (hover: hover) {
+  .work-rows:hover > li:not(:hover) {
+    opacity: 0.4;
+  }
+}
+.work-title,
+.work-arrow {
+  display: inline-block;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.2s ease;
+}
+.work-row:hover .work-title,
+.work-row:focus-visible .work-title {
+  transform: translateX(8px);
+}
+.work-row:hover .work-arrow,
+.work-row:focus-visible .work-arrow {
+  transform: translateX(6px);
+  color: var(--color-fg);
+}
+
+/* "View all →", "About me →": the nav's slide underline, and the arrow nudges forward. */
+.arrow-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  text-decoration: none;
+}
+.arrow-link .arrow {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.arrow-link:hover .nav-underline::after,
+.arrow-link:focus-visible .nav-underline::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.arrow-link:hover .arrow,
+.arrow-link:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-rows > li,
+  .work-title,
+  .work-arrow,
+  .arrow-link .arrow {
+    transition: none;
+  }
+  .rise-word {
+    animation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
