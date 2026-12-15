@@ -20,7 +20,7 @@ export default function Home() {
             text={site.name}
             className="text-5xl md:text-7xl"
           />
-          <p className="mt-4 text-2xl text-muted md:text-3xl">
+          <p data-rise="block" className="mt-4 text-2xl text-muted md:text-3xl">
             {site.titleLead}{" "}
             <RotatingWord
               words={site.roles}

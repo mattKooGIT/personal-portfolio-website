@@ -74,3 +74,10 @@ describe("hover effects", () => {
     expect(css).toMatch(/\.arrow-link:hover \.arrow[^{]*\{[^}]*translateX/);
   });
 });
+
+describe("page content rise", () => {
+  it("keeps page content hidden until the rise takes over", () => {
+    expect(css).toMatch(/\.rise-pending main\s*\{[^}]*visibility:\s*hidden/);
+    expect(css).toMatch(/\.rise-pending \.rise-word\s*\{[^}]*animation-play-state:\s*paused/);
+  });
+});

@@ -267,6 +267,13 @@
 [data-intro="play"] .rise-word {
   animation-play-state: paused;
 }
+/* On a fresh load, page content waits (hidden) for the rise animation to take over. */
+.rise-pending main {
+  visibility: hidden;
+}
+.rise-pending .rise-word {
+  animation-play-state: paused;
+}
 @keyframes rise {
   from {
     transform: translateY(110%);

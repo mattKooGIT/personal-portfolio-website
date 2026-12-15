@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { IntroLoader } from "@/components/intro-loader";
+import { PageRise } from "@/components/page-rise";
 import { RiseWords } from "@/components/rise-words";
 import { site } from "@/content/site";
 import { INTRO_KEY, introInitScript } from "@/lib/intro";
@@ -79,5 +80,62 @@ describe("slideDirection", () => {
     ["/missing", "/about", "nav-forward"],
   ])("%s → %s slides %s", (from, to, dir) => {
     expect(slideDirection(from, to)).toBe(dir);
+  });
+});
+
+describe("page content rise", () => {
+  beforeEach(() => {
+    sessionStorage.clear();
+    delete html().dataset.intro;
+    html().classList.remove("rise-pending");
+    mockReducedMotion(false);
+  });
+
+  it("start-up script hides page content until the rise takes over", () => {
+    sessionStorage.setItem(INTRO_KEY, "1");
+    new Function(introInitScript)();
+    expect(html().classList.contains("rise-pending")).toBe(true);
+  });
+
+  it("start-up script leaves content alone for reduced motion", () => {
+    mockReducedMotion(true);
+    new Function(introInitScript)();
+    expect(html().classList.contains("rise-pending")).toBe(false);
+  });
+
+  it("splits text into rising lines, rises other blocks whole, and reveals the page", () => {
+    html().classList.add("rise-pending");
+    const { container } = render(
+      <PageRise>
+        <p>First paragraph of text</p>
+        <p data-rise="block">
+          Title <span>with a live word</span>
+        </p>
+        <ul>
+          <li>
+            <a href="/x">
+              <span>Row</span> <span>cells</span>
+            </a>
+          </li>
+        </ul>
+      </PageRise>,
+    );
+    const [plain, block] = [...container.querySelectorAll("p")];
+    expect(plain.querySelector(".rise-line")).not.toBeNull();
+    expect(block.querySelector(".rise-line")).toBeNull();
+    expect(container.querySelector("li .rise-line")).toBeNull();
+    expect(html().classList.contains("rise-pending")).toBe(false);
+  });
+
+  it("does nothing to the content for reduced motion, but still reveals it", () => {
+    mockReducedMotion(true);
+    html().classList.add("rise-pending");
+    const { container } = render(
+      <PageRise>
+        <p>Text</p>
+      </PageRise>,
+    );
+    expect(container.querySelector(".rise-line")).toBeNull();
+    expect(html().classList.contains("rise-pending")).toBe(false);
   });
 });

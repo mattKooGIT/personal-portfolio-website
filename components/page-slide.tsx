@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { PageRise } from "./page-rise";
 
 const slide = {
   "nav-forward": "nav-forward",
@@ -13,7 +14,7 @@ const slide = {
 export function PageSlide({ children }: { children: React.ReactNode }) {
   return (
     <ViewTransition enter={slide} exit={slide} default="none">
-      <div>{children}</div>
+      <PageRise>{children}</PageRise>
     </ViewTransition>
   );
 }
