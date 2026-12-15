@@ -82,3 +82,38 @@
     color: var(--color-bg);
   }
 }
+
+@layer components {
+  /* Top nav: a thin line slides in from the left on hover and leaves to the
+     right. It stays under the page you are on. */
+  .nav-underline {
+    position: relative;
+    text-decoration: none;
+  }
+
+  .nav-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--color-fg);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .nav-underline:hover::after,
+  .nav-underline:focus-visible::after,
+  .nav-underline[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-underline::after {
+      transition: none;
+    }
+  }
+}

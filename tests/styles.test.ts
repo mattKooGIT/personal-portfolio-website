@@ -5,6 +5,20 @@ import { describe, expect, it } from "vitest";
 
 const css = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
+describe("nav underline", () => {
+  it("slides a line in on hover and keeps it under the current page", () => {
+    expect(css).toMatch(/\.nav-underline::after\s*\{[^}]*transform:\s*scaleX\(0\)/);
+    expect(css).toMatch(/\.nav-underline:hover::after[^{]*\{[^}]*scaleX\(1\)/);
+    expect(css).toMatch(/\.nav-underline\[aria-current="page"\]::after/);
+  });
+
+  it("does not animate for visitors who prefer reduced motion", () => {
+    expect(css).toMatch(
+      /prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\.nav-underline::after\s*\{[^}]*transition:\s*none/,
+    );
+  });
+});
+
 describe("link styles", () => {
   it("underlines links in the muted grey so they are visible at rest", () => {
     const rule = css.match(/\ba\s*\{[^}]*\}/)?.[0] ?? "";

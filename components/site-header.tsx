@@ -18,7 +18,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <NavLink
                   href={item.href}
-                  className="text-muted no-underline hover:text-fg aria-[current=page]:text-fg"
+                  className="nav-underline text-muted hover:text-fg aria-[current=page]:text-fg"
                 >
                   {item.label}
                 </NavLink>
