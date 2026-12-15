@@ -30,11 +30,24 @@ export type CaseStudy = z.infer<typeof frontmatterSchema> & {
   body: string;
 };
 
-const DEFAULT_DIR = path.join(process.cwd(), "content/work");
 const MAX_FEATURED = 3;
 
-function readCaseStudy(dir: string, file: string): CaseStudy {
-  const { data, content } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
+// The site's own content folder is a fixed path so the bundler traces only
+// content/work. A custom folder (used by tests) skips tracing.
+function listFiles(dir?: string): string[] {
+  return dir
+    ? fs.readdirSync(/*turbopackIgnore: true*/ dir)
+    : fs.readdirSync(path.join(process.cwd(), "content", "work"));
+}
+
+function readFile(file: string, dir?: string): string {
+  return dir
+    ? fs.readFileSync(/*turbopackIgnore: true*/ path.join(dir, file), "utf8")
+    : fs.readFileSync(path.join(process.cwd(), "content", "work", file), "utf8");
+}
+
+function readCaseStudy(file: string, dir?: string): CaseStudy {
+  const { data, content } = matter(readFile(file, dir));
   const parsed = frontmatterSchema.safeParse(data);
   if (!parsed.success) {
     const issues = parsed.error.issues
@@ -51,19 +64,18 @@ function readCaseStudy(dir: string, file: string): CaseStudy {
   return { ...parsed.data, body: content.trimStart() };
 }
 
-export function getAllCaseStudies(dir: string = DEFAULT_DIR): CaseStudy[] {
-  return fs
-    .readdirSync(dir)
+export function getAllCaseStudies(dir?: string): CaseStudy[] {
+  return listFiles(dir)
     .filter((file) => file.endsWith(".mdx"))
-    .map((file) => readCaseStudy(dir, file))
+    .map((file) => readCaseStudy(file, dir))
     .sort((a, b) => a.order - b.order);
 }
 
-export function getCaseStudy(slug: string, dir: string = DEFAULT_DIR): CaseStudy | null {
+export function getCaseStudy(slug: string, dir?: string): CaseStudy | null {
   return getAllCaseStudies(dir).find((study) => study.slug === slug) ?? null;
 }
 
-export function getFeatured(dir: string = DEFAULT_DIR): CaseStudy[] {
+export function getFeatured(dir?: string): CaseStudy[] {
   return getAllCaseStudies(dir)
     .filter((study) => study.featured)
     .slice(0, MAX_FEATURED);
@@ -71,7 +83,7 @@ export function getFeatured(dir: string = DEFAULT_DIR): CaseStudy[] {
 
 export function getAdjacent(
   slug: string,
-  dir: string = DEFAULT_DIR,
+  dir?: string,
 ): { prev: CaseStudy | null; next: CaseStudy | null } {
   const all = getAllCaseStudies(dir);
   const index = all.findIndex((study) => study.slug === slug);

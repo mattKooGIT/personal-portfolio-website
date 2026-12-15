@@ -18,7 +18,7 @@ export function WorkList({ items }: { items: CaseStudy[] }) {
             <span className="hidden text-[15px] text-muted md:block">{study.discipline}</span>
             <span
               aria-hidden="true"
-              className="col-start-3 row-start-1 text-muted group-hover:text-fg md:col-start-auto"
+              className="col-start-3 row-start-1 text-muted group-hover:text-fg md:col-start-auto md:row-start-auto"
             >
               →
             </span>

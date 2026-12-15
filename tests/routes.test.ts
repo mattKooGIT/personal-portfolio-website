@@ -43,6 +43,44 @@ describe("top-level pages", () => {
   });
 });
 
+describe("work pages", () => {
+  const strategy = () => page("work/placeholder-strategy");
+  const design = () => page("work/placeholder-design");
+
+  it("work list has one h1 and lists every case study", () => {
+    const html = page("work");
+    expect(countH1(html)).toBe(1);
+    expect(html).toContain('href="/work/placeholder-strategy"');
+    expect(html).toContain('href="/work/placeholder-design"');
+  });
+
+  it.each(["placeholder-strategy", "placeholder-design"])(
+    "%s has one h1, the four quick points and the reflection",
+    (slug) => {
+      const html = main(page(`work/${slug}`));
+      expect(countH1(html)).toBe(1);
+      for (const label of ["Why it mattered", "What I did", "The call I made", "What changed"]) {
+        expect(html).toContain(label);
+      }
+      expect(html).toMatch(/What I(&#x27;|')d do differently/);
+    },
+  );
+
+  it("links to GitHub only when the case study has a repo", () => {
+    expect(main(strategy())).toContain(
+      'href="https://github.com/mattKooGIT/personal-portfolio-website"',
+    );
+    expect(main(design())).not.toContain("github.com/");
+  });
+
+  it("shows only the neighbours that exist", () => {
+    expect(main(strategy())).toContain("Next");
+    expect(main(strategy())).not.toContain("Previous");
+    expect(main(design())).toContain("Previous");
+    expect(main(design())).not.toMatch(/>Next</);
+  });
+});
+
 describe("fonts", () => {
   it("never bundles SF Pro", () => {
     const media = path.join(process.cwd(), ".next/static/media");
