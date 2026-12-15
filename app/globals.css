@@ -36,6 +36,16 @@
   --container-wide: 1100px;
 }
 
+/* Dark mode: the same black-and-white look, inverted. Set on <html> by the
+   start-up script in app/layout.tsx and by the toggle in the header. */
+[data-theme="dark"] {
+  --color-bg: #0a0a0a;
+  --color-fg: #f5f5f7;
+  --color-muted: #a1a1a6;
+  --color-line: #2c2c2e;
+  color-scheme: dark;
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -113,6 +123,95 @@
 
   @media (prefers-reduced-motion: reduce) {
     .nav-underline::after {
+      transition: none;
+    }
+  }
+
+  /* Light/dark switch: solid knob at rest, a liquid-glass bubble while pressed. */
+  .theme-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-muted) 16%, transparent);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, #000 12%, transparent);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .theme-switch-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 26px;
+    color: var(--color-muted);
+    transition: color 0.35s;
+  }
+
+  .theme-switch-icon[data-on] {
+    color: var(--color-fg);
+  }
+
+  .theme-switch-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .theme-switch-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 30px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--color-bg);
+    box-shadow:
+      0 1px 3px color-mix(in srgb, #000 14%, transparent),
+      inset 0 0 0 0.5px var(--color-line);
+    transition:
+      transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+      width 0.25s,
+      height 0.25s,
+      top 0.25s,
+      left 0.25s,
+      background 0.3s;
+  }
+
+  .theme-switch[aria-checked="true"] .theme-switch-knob {
+    transform: translateX(30px);
+  }
+
+  .theme-switch[data-pressed] .theme-switch-knob {
+    top: -3px;
+    left: -3px;
+    width: 42px;
+    height: 38px;
+    background: rgb(255 255 255 / 0.08);
+    -webkit-backdrop-filter: blur(0.6px) saturate(1.8);
+    backdrop-filter: blur(0.6px) saturate(1.8);
+    box-shadow:
+      inset 0 0 0 0.75px rgb(255 255 255 / 0.7),
+      inset 0 1px 1px rgb(255 255 255 / 0.9),
+      0 4px 14px color-mix(in srgb, #000 18%, transparent);
+  }
+
+  /* Chromium can bend the page through the glass. */
+  @supports (backdrop-filter: url(#theme-lens)) {
+    .theme-switch[data-pressed] .theme-switch-knob {
+      backdrop-filter: url(#theme-lens) blur(0.4px) saturate(1.8);
+    }
+  }
+
+  .theme-switch[aria-checked="true"][data-pressed] .theme-switch-knob {
+    transform: translateX(24px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-switch-knob {
       transition: none;
     }
   }

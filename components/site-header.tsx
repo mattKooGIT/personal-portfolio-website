@@ -4,12 +4,13 @@ import { Container } from "./container";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { navItems } from "./nav-items";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
     <header className="relative">
-      <Container className="flex items-center justify-between py-6">
-        <Link href="/" className="font-medium no-underline">
+      <Container className="flex items-center gap-6 py-6">
+        <Link href="/" className="mr-auto font-medium no-underline">
           {site.name}
         </Link>
         <nav aria-label="Main">
@@ -27,6 +28,8 @@ export function SiteHeader() {
           </ul>
           <MobileMenu items={navItems} />
         </nav>
+        <span aria-hidden="true" className="hidden h-4 w-px bg-line md:block" />
+        <ThemeToggle />
       </Container>
     </header>
   );

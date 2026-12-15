@@ -5,6 +5,15 @@ import { describe, expect, it } from "vitest";
 
 const css = fs.readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
+describe("dark mode palette", () => {
+  it("swaps the colour tokens when the page is dark", () => {
+    const rule = css.match(/\[data-theme="dark"\]\s*\{[^}]*\}/)?.[0] ?? "";
+    expect(rule).toContain("--color-bg: #0a0a0a");
+    expect(rule).toContain("--color-fg: #f5f5f7");
+    expect(rule).toContain("color-scheme: dark");
+  });
+});
+
 describe("nav underline", () => {
   it("slides a line in on hover and keeps it under the current page", () => {
     expect(css).toMatch(/\.nav-underline::after\s*\{[^}]*transform:\s*scaleX\(0\)/);
