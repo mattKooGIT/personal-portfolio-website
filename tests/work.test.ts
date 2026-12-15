@@ -23,6 +23,11 @@ describe("case study loader", () => {
     expect(getFeatured(FIX).map((s) => s.slug)).toEqual(["a", "b"]);
   });
 
+  it("reads an optional product video and its poster image", () => {
+    expect(getCaseStudy("b", FIX)).toMatchObject({ video: "/work/b.mp4", poster: "/work/b.jpg" });
+    expect(getCaseStudy("a", FIX)?.video).toBeUndefined();
+  });
+
   it("finds a case study by slug, with repo only when set", () => {
     expect(typeof getCaseStudy("b", FIX)?.repo).toBe("string");
     expect(getCaseStudy("a", FIX)?.repo).toBeUndefined();

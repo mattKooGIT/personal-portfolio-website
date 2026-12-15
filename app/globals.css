@@ -371,7 +371,109 @@
   transform: translateX(4px);
 }
 
+/* ---------- Home: work carousel ----------
+   A swipeable row by default (phones, reduced motion, no JavaScript). On desktop
+   the script pins the section and slides the row sideways as you scroll. */
+.carousel {
+  --edge: max(1.5rem, calc((100% - 1100px) / 2 + 1.5rem));
+}
+.carousel-track {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  padding-inline: var(--edge);
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-list {
+  display: flex;
+  gap: 1.5rem;
+}
+.carousel-card {
+  flex: 0 0 85vw;
+  scroll-snap-align: start;
+  transition: opacity 0.4s ease;
+}
+.carousel-end {
+  flex: 0 0 auto;
+  padding-right: var(--edge);
+}
+.carousel-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-fg) 5%, var(--color-bg));
+}
+.carousel-media video,
+.carousel-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.carousel-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+}
+.carousel-link:hover .carousel-media video,
+.carousel-link:hover .carousel-placeholder {
+  transform: scale(1.03);
+}
+.carousel-count,
+.carousel-bar {
+  visibility: hidden;
+}
+.carousel-bar {
+  position: relative;
+  height: 1px;
+  margin-top: 2.25rem;
+  background: var(--color-line);
+}
+.carousel-bar > i {
+  position: absolute;
+  inset: 0;
+  background: var(--color-fg);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@media (min-width: 768px) {
+  .carousel-card {
+    flex-basis: min(62vw, 760px);
+  }
+  .carousel-track,
+  .carousel-list {
+    gap: 2.5rem;
+  }
+}
+.is-pinned {
+  display: flex;
+  height: 100dvh;
+  flex-direction: column;
+  justify-content: center;
+}
+.is-pinned .carousel-track {
+  overflow: visible;
+  scroll-snap-type: none;
+}
+.is-pinned .carousel-count,
+.is-pinned .carousel-bar {
+  visibility: visible;
+}
+.is-pinned .carousel-card[data-dim] {
+  opacity: 0.35;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .carousel-card,
+  .carousel-media video,
+  .carousel-placeholder,
   .work-rows > li,
   .work-title,
   .work-arrow,

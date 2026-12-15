@@ -81,3 +81,14 @@ describe("page content rise", () => {
     expect(css).toMatch(/\.rise-pending \.rise-word\s*\{[^}]*animation-play-state:\s*paused/);
   });
 });
+
+describe("work carousel", () => {
+  it("is a swipeable row on phones and without JavaScript", () => {
+    expect(css).toMatch(/\.carousel-track\s*\{[^}]*overflow-x:\s*auto/);
+    expect(css).toMatch(/\.carousel-track\s*\{[^}]*scroll-snap-type:\s*x/);
+  });
+
+  it("dims the projects that are not in focus once pinned", () => {
+    expect(css).toMatch(/\.is-pinned \.carousel-card\[data-dim\][^{]*\{[^}]*opacity/);
+  });
+});

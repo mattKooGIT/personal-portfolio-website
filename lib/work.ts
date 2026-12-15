@@ -18,6 +18,9 @@ const frontmatterSchema = z.strictObject({
   order: z.number(),
   cover: z.string().optional(),
   repo: z.url().optional(),
+  // A short silent screen recording for the home carousel, and the still shown before it loads.
+  video: z.string().optional(),
+  poster: z.string().optional(),
   quick: z.strictObject({
     whyItMattered: z.string().min(1),
     whatIDid: z.string().min(1),
