@@ -7,6 +7,7 @@ import { getFeatured } from "@/lib/work";
 import { SlideLink } from "@/components/slide-link";
 import { PageSlide } from "@/components/page-slide";
 import { RiseWords } from "@/components/rise-words";
+import { Emphasis } from "@/components/emphasis";
 
 export default function Home() {
   const featured = getFeatured();
@@ -27,7 +28,9 @@ export default function Home() {
               className="font-serif text-[1.12em] italic leading-none text-fg"
             />
           </p>
-          <p className="mt-10 max-w-reading text-lg">{site.intro}</p>
+          <p className="mt-10 max-w-reading text-lg text-muted">
+            <Emphasis text={site.intro} />
+          </p>
         </Container>
 
         <Container>

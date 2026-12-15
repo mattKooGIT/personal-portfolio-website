@@ -21,7 +21,7 @@ export const site = {
   // The first-visit loader flickers through these before landing on the name.
   loaderRoles: ["Strategist", "Designer", "Builder", "Athlete"],
   intro:
-    "[One or two sentences on what you do and how you think. For example: I find the real problem, then turn it into a decision a team can act on.]",
+    "Business student specialized in how technology makes teams work better. Now bringing that to product *strategy* and *design*.",
   aboutTeaser: "Athlete. Adventurer. Achiever.",
   currently: "Previously Software QA @ OPS",
   email: "matthewkoo366@gmail.com",
