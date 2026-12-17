@@ -77,18 +77,36 @@ export default function Home() {
         <Container className="mt-24 grid gap-16 md:grid-cols-2">
           <section aria-labelledby="home-awards">
             <SectionLabel id="home-awards">Awards</SectionLabel>
-            <ul className="space-y-3">
+            <div className="border-t border-line">
               {site.awards.map((award) => (
-                <li key={award.title}>
-                  <p>
-                    {award.place} · {award.title}
-                  </p>
-                  <p className="text-[15px] text-muted">
-                    {award.event} · {award.date}
-                  </p>
-                </li>
+                <details
+                  key={award.title}
+                  className="award border-b border-line"
+                >
+                  <summary className="flex cursor-pointer items-start justify-between gap-6 py-4">
+                    <span>
+                      <span className="block">
+                        {award.place} · {award.title}
+                      </span>
+                      <span className="block text-[15px] text-muted">
+                        {award.event} · {award.date}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="award-toggle text-muted"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <ul className="list-disc space-y-2 pb-5 pl-5 text-[15px] text-muted">
+                    {award.details.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </details>
               ))}
-            </ul>
+            </div>
           </section>
           <section aria-labelledby="home-experience">
             <SectionLabel id="home-experience">Experience</SectionLabel>

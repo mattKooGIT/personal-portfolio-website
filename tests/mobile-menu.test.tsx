@@ -35,7 +35,6 @@ describe("MobileMenu", () => {
     expect(button).toHaveAttribute("aria-expanded", "true");
     expect(screen.getAllByRole("link").map((a) => a.textContent)).toEqual([
       "Work",
-      "About",
       "Experience",
       "Resume",
     ]);
@@ -60,7 +59,7 @@ describe("MobileMenu", () => {
   it("closes when a link is chosen", async () => {
     const { user, button } = setup();
     await user.click(button);
-    await user.click(screen.getByRole("link", { name: "About" }));
+    await user.click(screen.getByRole("link", { name: "Experience" }));
     expect(button).toHaveAttribute("aria-expanded", "false");
   });
 });

@@ -27,7 +27,7 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    // Each page's tab shows just its own name ("Home", "About", a case study's title).
+    // Each page's tab shows just its own name ("Home", "Work", a case study's title).
     default: site.name,
     template: "%s",
   },

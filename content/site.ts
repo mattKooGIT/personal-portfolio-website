@@ -16,6 +16,7 @@ export type Award = {
   event: string;
   place: string;
   date: string;
+  details: string[];
 };
 
 export const site = {
@@ -38,6 +39,10 @@ export const site = {
       event: "Microsoft & Ontario Public Service Hackathon",
       place: "3rd place",
       date: "Dec 2025",
+      details: [
+        "Led a 10-person team to build 5+ Power BI dashboards from 100K+ records, telling a clear data story on the cost of living in Canada to executive judges.",
+        "Worked from problem scoping through to the data pipeline in Python, SQL and Microsoft Fabric.",
+      ],
     },
   ] satisfies Award[],
   email: "matthewkoo366@gmail.com",

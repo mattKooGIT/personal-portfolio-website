@@ -91,11 +91,11 @@ describe("slideDirection", () => {
   it.each([
     ["/", "/work", "nav-forward"],
     ["/work", "/work/placeholder-design", "nav-forward"],
-    ["/about", "/work", "nav-back"],
+    ["/experience", "/work", "nav-back"],
     ["/work/placeholder-design", "/work", "nav-back"],
     ["/experience", "/", "nav-back"],
-    ["/about", "/experience", "nav-forward"],
-    ["/missing", "/about", "nav-forward"],
+    ["/work/placeholder-design", "/experience", "nav-forward"],
+    ["/missing", "/experience", "nav-forward"],
   ])("%s → %s slides %s", (from, to, dir) => {
     expect(slideDirection(from, to)).toBe(dir);
   });

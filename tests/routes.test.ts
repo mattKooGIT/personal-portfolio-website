@@ -39,7 +39,6 @@ describe("top-level pages", () => {
 
   it.each([
     ["index", "Home"],
-    ["about", "About"],
     ["experience", "Experience"],
     ["work", "Work"],
     ["work/placeholder-strategy", "[Project title A]"],
@@ -55,7 +54,7 @@ describe("top-level pages", () => {
   });
 
   it("uses an MK mark, labelled with the name, as the home link", () => {
-    const html = page("about");
+    const html = page("experience");
     const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
     const home = header.match(/<a[^>]*href="\/"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? "";
     expect(home).toContain('aria-label="Matthew Koo"');
@@ -74,14 +73,14 @@ describe("top-level pages", () => {
   });
 
   it("plays the intro and rises headings on every page", () => {
-    for (const route of ["index", "about", "work"]) {
+    for (const route of ["index", "experience", "work"]) {
       const html = page(route);
       expect(html).toContain('class="intro"');
       expect(main(html)).toContain('class="rise-word"');
     }
   });
 
-  it.each(["index", "about", "experience"])("%s has exactly one h1", (route) => {
+  it.each(["index", "experience", "work"])("%s has exactly one h1", (route) => {
     expect(countH1(page(route))).toBe(1);
   });
 
@@ -91,6 +90,21 @@ describe("top-level pages", () => {
     expect(html).toContain('href="/work"');
     expect(html).toContain('href="/experience"');
     expect(html).toContain('href="/work/placeholder-strategy"');
+  });
+
+  it("has no About page, and nothing links to one", () => {
+    expect(fs.existsSync(path.join(process.cwd(), ".next/server/app/about.html"))).toBe(false);
+    for (const route of ["index", "experience", "work"]) {
+      expect(page(route)).not.toContain('href="/about"');
+    }
+  });
+
+  it("home awards expand to show the details", () => {
+    const awards = main(page("index")).split('id="home-awards"')[1] ?? "";
+    expect(awards).toMatch(/<details[^>]*class="award[^"]*"/);
+    expect(awards).toMatch(/<summary[\s\S]*?3rd place[\s\S]*?Data Hero[\s\S]*?<\/summary>/);
+    expect(awards).toContain("10-person team");
+    expect(awards).toContain("Power BI");
   });
 
   it("home shows the portrait in the hero, awards instead of about", () => {
