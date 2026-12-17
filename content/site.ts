@@ -11,6 +11,12 @@ export type Job = {
 export type SkillGroup = { label: string; items: string[] };
 export type Education = { school: string; credential: string; years: string };
 export type Link = { label: string; href: string };
+export type Award = {
+  title: string;
+  event: string;
+  place: string;
+  date: string;
+};
 
 export const site = {
   name: "Matthew Koo",
@@ -22,6 +28,18 @@ export const site = {
     "Business student specialized in how technology makes teams work better. Now bringing that to product *strategy* and *design*.",
   aboutTeaser: "Athlete. Adventurer. Achiever.",
   currently: "Previously Software QA @ OPS",
+  portrait: {
+    src: "/portrait.jpg",
+    alt: "Matthew Koo smiling, leaning on a table beside a laptop",
+  },
+  awards: [
+    {
+      title: "Data Hero",
+      event: "Microsoft & Ontario Public Service Hackathon",
+      place: "3rd place",
+      date: "Dec 2025",
+    },
+  ] satisfies Award[],
   email: "matthewkoo366@gmail.com",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/mattkoo/" },
@@ -60,11 +78,26 @@ export const site = {
     },
     {
       label: "Data & Tools",
-      items: ["Python", "SQL", "Power BI", "Excel", "Azure DevOps", "JIRA", "Confluence", "Visio"],
+      items: [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Excel",
+        "Azure DevOps",
+        "JIRA",
+        "Confluence",
+        "Visio",
+      ],
     },
     {
       label: "AI & Automation",
-      items: ["Claude Code", "OpenAI", "Microsoft Copilot", "Selenium", "Automated testing"],
+      items: [
+        "Claude Code",
+        "OpenAI",
+        "Microsoft Copilot",
+        "Selenium",
+        "Automated testing",
+      ],
     },
   ] satisfies SkillGroup[],
   education: [

@@ -89,9 +89,19 @@ describe("top-level pages", () => {
     const html = main(page("index"));
     expect(html).toContain("Selected work");
     expect(html).toContain('href="/work"');
-    expect(html).toContain('href="/about"');
     expect(html).toContain('href="/experience"');
     expect(html).toContain('href="/work/placeholder-strategy"');
+  });
+
+  it("home shows the portrait in the hero, awards instead of about", () => {
+    const html = main(page("index"));
+    expect(html).toMatch(/<img[^>]*alt="Matthew Koo[^"]*"[^>]*>/);
+    expect(html).toContain("portrait.jpg");
+    expect(html).toContain("Awards");
+    expect(html).toContain("3rd place");
+    expect(html).toContain("Data Hero");
+    expect(html).not.toContain('id="home-about"');
+    expect(html).not.toContain("Athlete. Adventurer. Achiever.");
   });
 
   it("experience leaves the resume to the nav", () => {

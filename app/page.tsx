@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Container } from "@/components/container";
 import { RotatingWord } from "@/components/rotating-word";
 import { SectionLabel } from "@/components/section-label";
@@ -18,28 +19,44 @@ export default function Home() {
   return (
     <PageSlide>
       <>
-        <Container className="pb-24 pt-20 md:pb-32 md:pt-32">
-          <RiseWords
-            as="h1"
-            text={site.name}
-            className="text-5xl md:text-7xl"
-          />
-          <p data-rise="block" className="mt-4 text-2xl text-muted md:text-3xl">
-            {site.titleLead}{" "}
-            <RotatingWord
-              words={site.roles}
-              className="font-serif text-[1.12em] italic leading-none text-fg"
+        <Container className="grid items-center gap-12 pb-24 pt-20 md:grid-cols-[1fr_minmax(0,340px)] md:gap-16 md:pb-32 md:pt-32">
+          <div>
+            <RiseWords
+              as="h1"
+              text={site.name}
+              className="text-5xl md:text-7xl"
             />
-          </p>
-          <p className="mt-10 max-w-reading text-lg text-muted">
-            <Emphasis text={site.intro} />
-          </p>
-          <a href="#contact" className="arrow-link mt-8">
-            <span className="nav-underline">Connect with me</span>
-            <span aria-hidden="true" className="arrow arrow-down">
-              ↓
-            </span>
-          </a>
+            <p
+              data-rise="block"
+              className="mt-4 text-2xl text-muted md:text-3xl"
+            >
+              {site.titleLead}{" "}
+              <RotatingWord
+                words={site.roles}
+                className="font-serif text-[1.12em] italic leading-none text-fg"
+              />
+            </p>
+            <p className="mt-10 max-w-reading text-lg text-muted">
+              <Emphasis text={site.intro} />
+            </p>
+            <a href="#contact" className="arrow-link mt-8">
+              <span className="nav-underline">Connect with me</span>
+              <span aria-hidden="true" className="arrow arrow-down">
+                ↓
+              </span>
+            </a>
+          </div>
+          <div data-rise="block" className="w-full max-w-[340px]">
+            <Image
+              src={site.portrait.src}
+              alt={site.portrait.alt}
+              width={960}
+              height={1200}
+              priority
+              sizes="(min-width: 768px) 340px, 100vw"
+              className="aspect-[4/5] w-full rounded-2xl object-cover"
+            />
+          </div>
         </Container>
 
         <Container>
@@ -58,15 +75,20 @@ export default function Home() {
         </Container>
 
         <Container className="mt-24 grid gap-16 md:grid-cols-2">
-          <section aria-labelledby="home-about">
-            <SectionLabel id="home-about">About</SectionLabel>
-            <p>{site.aboutTeaser}</p>
-            <SlideLink href="/about" className="arrow-link mt-4">
-              <span className="nav-underline">About me</span>
-              <span aria-hidden="true" className="arrow">
-                →
-              </span>
-            </SlideLink>
+          <section aria-labelledby="home-awards">
+            <SectionLabel id="home-awards">Awards</SectionLabel>
+            <ul className="space-y-3">
+              {site.awards.map((award) => (
+                <li key={award.title}>
+                  <p>
+                    {award.place} · {award.title}
+                  </p>
+                  <p className="text-[15px] text-muted">
+                    {award.event} · {award.date}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </section>
           <section aria-labelledby="home-experience">
             <SectionLabel id="home-experience">Experience</SectionLabel>
