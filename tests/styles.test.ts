@@ -112,3 +112,10 @@ describe("ascii background layer", () => {
     expect(css).toMatch(/\.ascii-bg\s*\{[^}]*pointer-events:\s*none[^}]*\}/);
   });
 });
+
+describe("click sparks layer", () => {
+  it("floats over the page without blocking clicks", () => {
+    expect(css).toMatch(/\.click-sparks\s*\{[^}]*position:\s*fixed[^}]*\}/);
+    expect(css).toMatch(/\.click-sparks\s*\{[^}]*pointer-events:\s*none[^}]*\}/);
+  });
+});
