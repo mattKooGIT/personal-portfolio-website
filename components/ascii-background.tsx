@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { AUTO_SPIN, RAMP, rasterize, torusPoints } from "@/lib/ascii";
+import { AUTO_SPIN, RAMP, discRingPoints, rasterize } from "@/lib/ascii";
 
 const CELL_W = 8;
 const CELL_H = 14;
 /** "Subtle": how strongly the characters show against the page. */
 const OPACITY = 0.32;
 /** Drags start only on empty background, never on text, links or controls. */
-const NO_DRAG = "a,button,input,textarea,select,label,p,h1,h2,h3,h4,li,img,video,em,strong,[data-no-drag]";
+const NO_DRAG =
+  "a,button,input,textarea,select,label,p,h1,h2,h3,h4,li,img,video,em,strong,[data-no-drag]";
 
 /**
- * A torus drawn in ASCII characters, fixed behind every page. It spins
+ * A ring of tilted discs drawn in ASCII characters, fixed behind every page. It spins
  * forever, leans toward the cursor, and can be dragged on empty background.
  * With "reduce motion" on it draws one still frame.
  */
@@ -23,17 +24,26 @@ export function AsciiBackground() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const points = torusPoints();
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const points = discRingPoints();
     const root = document.documentElement;
-    let fg = getComputedStyle(root).getPropertyValue("--color-fg").trim() || "#0a0a0a";
+    let fg =
+      getComputedStyle(root).getPropertyValue("--color-fg").trim() || "#0a0a0a";
     const themeWatch = new MutationObserver(() => {
       fg = getComputedStyle(root).getPropertyValue("--color-fg").trim() || fg;
       if (reduce) draw();
     });
-    themeWatch.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    themeWatch.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
 
-    let W = 0, H = 0, cols = 0, rows = 0;
+    let W = 0,
+      H = 0,
+      cols = 0,
+      rows = 0;
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth;
@@ -47,8 +57,14 @@ export function AsciiBackground() {
     };
 
     // Rotation: a slow forever-spin, plus drag momentum and an eased lean toward the cursor.
-    let ax = 1, ay = 0, vx = 0, vy = 0;
-    let tiltX = 0, tiltY = 0, aimX = 0, aimY = 0;
+    let ax = 1,
+      ay = 0,
+      vx = 0,
+      vy = 0;
+    let tiltX = 0,
+      tiltY = 0,
+      aimX = 0,
+      aimY = 0;
     let drag: { x: number; y: number } | null = null;
 
     const onMove = (e: PointerEvent) => {
@@ -91,7 +107,8 @@ export function AsciiBackground() {
         ay: ay + tiltY,
       });
       ctx.clearRect(0, 0, W, H);
-      ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.font =
+        "12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
       ctx.textBaseline = "top";
       ctx.fillStyle = fg;
       // Narrow screens put the shape behind the text, so it goes fainter there.
