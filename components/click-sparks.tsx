@@ -2,17 +2,19 @@
 
 import { useEffect, useRef } from "react";
 import {
-  SPARK_COLORS,
-  SPARK_LIFE as LIFE,
+  SPARK_DISTANCE,
+  SPARK_LIFE,
+  SPARK_LINE,
   sparkBurst,
   type Spark,
 } from "@/lib/sparks";
 
-const SIZE = 4; // half-width of each shape, px
-
 type Live = Spark & { born: number };
 
-/** Controller-shape sparks wherever the visitor clicks. Off with "reduce motion". */
+/**
+ * The classic click spark: eight short lines that fly out and shrink.
+ * Drawn in the text colour (black, or white in dark mode). Off with "reduce motion".
+ */
 export function ClickSparks() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -24,6 +26,7 @@ export function ClickSparks() {
 
     let live: Live[] = [];
     let raf = 0;
+    let color = "#0a0a0a";
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -32,52 +35,33 @@ export function ClickSparks() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const shape = (s: Spark["shape"]) => {
-      ctx.beginPath();
-      if (s === "plus") {
-        ctx.moveTo(-SIZE, 0);
-        ctx.lineTo(SIZE, 0);
-        ctx.moveTo(0, -SIZE);
-        ctx.lineTo(0, SIZE);
-      } else if (s === "circle") {
-        ctx.arc(0, 0, SIZE * 0.85, 0, Math.PI * 2);
-      } else if (s === "triangle") {
-        ctx.moveTo(0, -SIZE);
-        ctx.lineTo(SIZE * 0.95, SIZE * 0.7);
-        ctx.lineTo(-SIZE * 0.95, SIZE * 0.7);
-        ctx.closePath();
-      } else {
-        ctx.rect(-SIZE * 0.8, -SIZE * 0.8, SIZE * 1.6, SIZE * 1.6);
-      }
-      ctx.stroke();
-    };
-
     const frame = (now: number) => {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      live = live.filter((p) => now - p.born < LIFE);
-      ctx.lineWidth = 1.75;
+      live = live.filter((p) => now - p.born < SPARK_LIFE);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
       ctx.lineCap = "round";
-      ctx.lineJoin = "round";
       for (const p of live) {
-        const t = Math.max(0, (now - p.born) / LIFE);
+        const t = Math.max(0, (now - p.born) / SPARK_LIFE);
         const e = 1 - Math.pow(1 - t, 3);
-        ctx.save();
-        ctx.translate(
-          p.x + Math.cos(p.angle) * p.distance * e,
-          p.y + Math.sin(p.angle) * p.distance * e,
-        );
-        ctx.rotate(p.spin * e);
-        ctx.scale(1 - t * 0.4, 1 - t * 0.4);
-        ctx.globalAlpha = 1 - t;
-        ctx.strokeStyle = SPARK_COLORS[p.shape];
-        shape(p.shape);
-        ctx.restore();
+        const d = e * SPARK_DISTANCE;
+        const len = SPARK_LINE * (1 - e);
+        const cos = Math.cos(p.angle),
+          sin = Math.sin(p.angle);
+        ctx.beginPath();
+        ctx.moveTo(p.x + cos * d, p.y + sin * d);
+        ctx.lineTo(p.x + cos * (d + len), p.y + sin * (d + len));
+        ctx.stroke();
       }
       raf = live.length ? requestAnimationFrame(frame) : 0;
     };
 
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
+      color =
+        getComputedStyle(document.documentElement)
+          .getPropertyValue("--color-fg")
+          .trim() || color;
       const born = performance.now();
       live.push(
         ...sparkBurst(e.clientX, e.clientY).map((s) => ({ ...s, born })),
