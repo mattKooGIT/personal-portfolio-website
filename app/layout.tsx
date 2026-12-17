@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
-import { AsciiBackground } from "@/components/ascii-background";
+import { DustBackground } from "@/components/dust-background";
 import { ClickSparks } from "@/components/click-sparks";
 import { SiteFooter } from "@/components/site-footer";
 import { IntroLoader } from "@/components/intro-loader";
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-dvh flex flex-col">
-        <AsciiBackground />
+        <DustBackground />
         <ClickSparks />
         <IntroLoader />
         <SmoothScroll />
