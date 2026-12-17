@@ -381,6 +381,22 @@
   transform: translateY(3px);
 }
 
+/* ASCII torus behind every page: decorative, so it never takes clicks. */
+.ascii-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+html.ascii-dragging,
+html.ascii-dragging * {
+  cursor: grabbing;
+  user-select: none;
+}
+
 /* ---------- Home: work carousel ----------
    A swipeable row by default (phones, reduced motion, no JavaScript). On desktop
    the script pins the section and slides the row sideways as you scroll. */

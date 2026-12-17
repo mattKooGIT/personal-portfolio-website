@@ -104,3 +104,11 @@ describe("scrollbar", () => {
     expect(css).toMatch(/@supports \(-moz-appearance: none\)\s*\{[^}]*scrollbar-width:\s*thin/);
   });
 });
+
+describe("ascii background layer", () => {
+  it("sits fixed behind content and never takes clicks", () => {
+    expect(css).toMatch(/\.ascii-bg\s*\{[^}]*position:\s*fixed[^}]*\}/);
+    expect(css).toMatch(/\.ascii-bg\s*\{[^}]*z-index:\s*-1[^}]*\}/);
+    expect(css).toMatch(/\.ascii-bg\s*\{[^}]*pointer-events:\s*none[^}]*\}/);
+  });
+});
