@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { SPARK_COLORS, sparkBurst, type Spark } from "@/lib/sparks";
+import {
+  SPARK_COLORS,
+  SPARK_LIFE as LIFE,
+  sparkBurst,
+  type Spark,
+} from "@/lib/sparks";
 
-const LIFE = 650; // ms
-const DISTANCE = 36; // px each piece travels
-const SIZE = 5; // half-width of each shape, px
+const SIZE = 4; // half-width of each shape, px
 
 type Live = Spark & { born: number };
 
@@ -60,8 +63,8 @@ export function ClickSparks() {
         const e = 1 - Math.pow(1 - t, 3);
         ctx.save();
         ctx.translate(
-          p.x + Math.cos(p.angle) * DISTANCE * e,
-          p.y + Math.sin(p.angle) * DISTANCE * e,
+          p.x + Math.cos(p.angle) * p.distance * e,
+          p.y + Math.sin(p.angle) * p.distance * e,
         );
         ctx.rotate(p.spin * e);
         ctx.scale(1 - t * 0.4, 1 - t * 0.4);
