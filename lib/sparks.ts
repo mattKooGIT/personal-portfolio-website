@@ -19,8 +19,9 @@ export const SPARK_COLORS: Record<SparkShape, string> = {
 /** How long a burst lasts, in ms. */
 export const SPARK_LIFE = 380;
 
-/** How far each piece travels, in px: each one picks its own distance in this range. */
+/** How far the pieces travel, in px: the ring's radius sits in the middle of this range. */
 export const SPARK_DISTANCE: readonly [number, number] = [10, 22];
+const RADIUS = (SPARK_DISTANCE[0] + SPARK_DISTANCE[1]) / 2;
 
 export type Spark = {
   shape: SparkShape;
@@ -34,24 +35,19 @@ export type Spark = {
   spin: number;
 };
 
-/**
- * Eight pieces, each shape twice, scattered loosely around (x, y): each gets
- * its own slot around the click, nudged off-centre, and its own distance.
- */
+/** Eight pieces, each shape twice, in an even ring around (x, y). The ring's rotation varies per click. */
 export function sparkBurst(
   x: number,
   y: number,
   rand: () => number = Math.random,
 ): Spark[] {
   const offset = rand() * Math.PI * 2;
-  const slot = (Math.PI * 2) / 8;
-  const [near, far] = SPARK_DISTANCE;
   return Array.from({ length: 8 }, (_, i) => ({
     shape: SPARK_SHAPES[i % SPARK_SHAPES.length],
     x,
     y,
-    angle: offset + i * slot + (rand() - 0.5) * slot * 0.9,
-    distance: near + rand() * (far - near),
+    angle: offset + (i / 8) * Math.PI * 2,
+    distance: RADIUS,
     spin: (rand() - 0.5) * 4,
   }));
 }
