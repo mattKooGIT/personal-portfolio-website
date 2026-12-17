@@ -16,6 +16,6 @@ describe("click sparks", () => {
     expect(SPARK_DISTANCE).toBeGreaterThanOrEqual(14);
     expect(SPARK_DISTANCE).toBeLessThanOrEqual(18);
     expect(SPARK_LINE).toBeLessThan(SPARK_DISTANCE);
-    expect(SPARK_LIFE).toBeLessThanOrEqual(450);
+    expect(SPARK_LIFE).toBeLessThanOrEqual(260);
   });
 });

@@ -1,5 +1,5 @@
 /** How long a burst lasts, in ms. */
-export const SPARK_LIFE = 380;
+export const SPARK_LIFE = 250;
 
 /** How far each line's tip travels from the click, in px. */
 export const SPARK_DISTANCE = 16;
