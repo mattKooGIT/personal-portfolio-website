@@ -82,8 +82,8 @@ export const site = {
         "Agile / Scrum",
         "SDLC",
         "Root-cause analysis",
-        "Stakeholder collaboration",
-        "Requirements & UAT",
+        "Cross-functional collaboration",
+        "Requirements gathering",
       ],
     },
     {
