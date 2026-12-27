@@ -31,7 +31,7 @@ export const site = {
   currently: "Previously Software QA @ OPS",
   portrait: {
     src: "/portrait.jpg",
-    alt: "Matthew Koo smiling, leaning on a table beside a laptop",
+    alt: "Matthew Koo smiling in front of dried corn stalks and autumn leaves",
   },
   awards: [
     {
