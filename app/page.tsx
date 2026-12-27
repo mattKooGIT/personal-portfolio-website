@@ -131,6 +131,13 @@ export default function Home() {
                     <span className="block text-[15px] text-muted">
                       {entry.school} · {entry.years}
                     </span>
+                    {entry.honours && (
+                      <ul className="mt-3 list-disc space-y-1 pl-5 text-[15px] text-muted">
+                        {entry.honours.map((honour) => (
+                          <li key={honour}>{honour}</li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>

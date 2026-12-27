@@ -107,11 +107,13 @@ describe("top-level pages", () => {
     expect(awards).toContain("Power BI");
   });
 
-  it("home lists the academic honours as awards", () => {
-    const awards = main(page("index")).split('id="home-awards"')[1]?.split("</section>")[0] ?? "";
-    expect(awards).toContain("Dean&#x27;s List");
-    expect(awards).toContain("Top 10% Student");
-    expect(awards).toContain("Ted Rogers School of Management");
+  it("home nests the academic honours under the degree, not in awards", () => {
+    const home = main(page("index"));
+    const awards = home.split('id="home-awards"')[1]?.split("</section>")[0] ?? "";
+    const education = home.split('id="home-education"')[1]?.split("</section>")[0] ?? "";
+    expect(awards).not.toContain("Dean&#x27;s List");
+    expect(education).toContain("Dean&#x27;s List");
+    expect(education).toContain("TRSM Top 10% Student");
   });
 
   it("education sits under awards on home, not on the experience page", () => {

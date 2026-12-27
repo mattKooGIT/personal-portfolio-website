@@ -9,7 +9,12 @@ export type Job = {
   summary: string;
 };
 export type SkillGroup = { label: string; items: string[] };
-export type Education = { school: string; credential: string; years: string };
+export type Education = {
+  school: string;
+  credential: string;
+  years: string;
+  honours?: string[];
+};
 export type Link = { label: string; href: string };
 export type Award = {
   title: string;
@@ -31,7 +36,7 @@ export const site = {
   currently: "Previously Software QA @ OPS",
   portrait: {
     src: "/portrait.jpg",
-    alt: "Matthew Koo smiling in front of dried corn stalks and autumn leaves",
+    alt: "Matthew Koo smiling at a restaurant table in front of a brick wall",
   },
   awards: [
     {
@@ -42,14 +47,6 @@ export const site = {
         "Led a 10-person team to build 5+ Power BI dashboards from 100K+ records, telling a clear data story on the cost of living in Canada to executive judges.",
         "Worked from problem scoping through to the data pipeline in Python, SQL and Microsoft Fabric.",
       ],
-    },
-    {
-      title: "Dean's List",
-      org: "Toronto Metropolitan University",
-    },
-    {
-      title: "Top 10% Student",
-      org: "Ted Rogers School of Management",
     },
   ] satisfies Award[],
   email: "matthewkoo366@gmail.com",
@@ -117,6 +114,7 @@ export const site = {
       school: "Toronto Metropolitan University",
       credential: "BCom, Business Technology Management",
       years: "2022 – 2027",
+      honours: ["Dean's List", "TRSM Top 10% Student"],
     },
   ] satisfies Education[],
 };
