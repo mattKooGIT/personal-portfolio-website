@@ -14,7 +14,7 @@ describe("Emphasis", () => {
 
   it("home intro emphasises design, then strategy", () => {
     expect(site.intro).toBe(
-      "Business student specialized in how technology makes teams work better. Now bringing that to product *design* and *strategy*.",
+      "Business student specializing in how AI and technology make teams work better and faster. Now bringing that to product *design* and *strategy*.",
     );
   });
 });

@@ -33,7 +33,7 @@ export const site = {
   titleLead: "Aspiring Product",
   roles: ["Strategist", "Designer"],
   intro:
-    "Business student specialized in how technology makes teams work better. Now bringing that to product *design* and *strategy*.",
+    "Business student specializing in how AI and technology make teams work better and faster. Now bringing that to product *design* and *strategy*.",
   aboutTeaser: "Athlete. Adventurer. Achiever.",
   currently: "Previously Software QA @ OPS",
   portrait: {
