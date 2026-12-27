@@ -81,7 +81,6 @@ export const site = {
       items: [
         "Agile / Scrum",
         "SDLC",
-        "Process improvement",
         "Root-cause analysis",
         "Stakeholder collaboration",
         "Requirements & UAT",
@@ -108,7 +107,6 @@ export const site = {
       label: "AI & Development",
       items: [
         "Claude Code",
-        "AI-assisted app development",
         "OpenAI / Codex",
         "Microsoft Copilot",
       ],
