@@ -38,7 +38,7 @@ describe("top-level pages", () => {
   });
 
   it.each([
-    ["index", "Home"],
+    ["index", "Matthew Koo | Product, Strategy, &amp; AI Solutions"],
     ["experience", "Experience"],
     ["work", "Work"],
     ["work/placeholder-strategy", "[Project title A]"],

@@ -26,6 +26,8 @@ export type Award = {
 
 export const site = {
   name: "Matthew Koo",
+  // The home page's browser tab.
+  homeTabTitle: "Matthew Koo | Product, Strategy, & AI Solutions",
   title: "Aspiring Product Strategist and Designer",
   // The home page shows the title as this lead plus a word that rotates between roles.
   titleLead: "Aspiring Product",

@@ -11,7 +11,7 @@ import { PageSlide } from "@/components/page-slide";
 import { RiseWords } from "@/components/rise-words";
 import { Emphasis } from "@/components/emphasis";
 
-export const metadata: Metadata = { title: "Home" };
+export const metadata: Metadata = { title: site.homeTabTitle };
 
 export default function Home() {
   const featured = getFeatured();
