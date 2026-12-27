@@ -12,9 +12,9 @@ describe("Emphasis", () => {
     expect(container.textContent).toBe("Bringing that to product strategy and design.");
   });
 
-  it("home intro emphasises strategy and design", () => {
+  it("home intro emphasises design, then strategy", () => {
     expect(site.intro).toBe(
-      "Business student specialized in how technology makes teams work better. Now bringing that to product *strategy* and *design*.",
+      "Business student specialized in how technology makes teams work better. Now bringing that to product *design* and *strategy*.",
     );
   });
 });
