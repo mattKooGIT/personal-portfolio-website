@@ -88,6 +88,10 @@ export const site = {
       ],
     },
     {
+      label: "Design & Research",
+      items: ["Figma", "Miro", "User research", "AI-assisted prototyping"],
+    },
+    {
       label: "Data & Tools",
       items: [
         "Python",
@@ -104,6 +108,7 @@ export const site = {
       label: "AI & Automation",
       items: [
         "Claude Code",
+        "AI-assisted app development",
         "OpenAI",
         "Microsoft Copilot",
         "Selenium",

@@ -139,6 +139,13 @@ describe("top-level pages", () => {
     expect(html).not.toContain("Athlete. Adventurer. Achiever.");
   });
 
+  it("experience lists design, research and AI building skills", () => {
+    const skills = main(page("experience")).split('id="skills"')[1] ?? "";
+    for (const item of ["Design &amp; Research", "Figma", "Miro", "User research", "AI-assisted prototyping", "AI-assisted app development"]) {
+      expect(skills).toContain(item);
+    }
+  });
+
   it("experience leaves the resume to the nav", () => {
     expect(main(page("experience"))).not.toContain('href="/resume.pdf"');
   });

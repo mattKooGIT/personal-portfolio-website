@@ -40,7 +40,7 @@ export default function ExperiencePage() {
 
         <section aria-labelledby="skills" className="mt-20">
           <SectionLabel id="skills">Skills</SectionLabel>
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {site.skills.map((group) => (
               <div key={group.label}>
                 <h3 className="text-lg">{group.label}</h3>
