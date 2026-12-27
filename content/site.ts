@@ -105,7 +105,7 @@ export const site = {
       ],
     },
     {
-      label: "AI",
+      label: "AI & Development",
       items: [
         "Claude Code",
         "AI-assisted app development",

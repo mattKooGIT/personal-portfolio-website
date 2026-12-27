@@ -141,7 +141,7 @@ describe("top-level pages", () => {
 
   it("experience lists design, research and AI building skills", () => {
     const skills = main(page("experience")).split('id="skills"')[1] ?? "";
-    for (const item of ["Design &amp; Research", "Figma", "Miro", "User research", "Prototyping", "AI-assisted app development", "OpenAI / Codex"]) {
+    for (const item of ["Design &amp; Research", "Figma", "Miro", "User research", "Prototyping", "AI &amp; Development", "AI-assisted app development", "OpenAI / Codex"]) {
       expect(skills).toContain(item);
     }
     for (const gone of ["AI-assisted prototyping", "Automation", "Selenium", "Automated testing"]) {
