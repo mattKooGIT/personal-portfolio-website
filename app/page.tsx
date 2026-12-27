@@ -53,6 +53,7 @@ export default function Home() {
               width={960}
               height={1200}
               priority
+              quality={90}
               sizes="(min-width: 768px) 340px, 100vw"
               className="aspect-[4/5] w-full rounded-2xl object-cover"
             />
@@ -75,39 +76,66 @@ export default function Home() {
         </Container>
 
         <Container className="mt-24 grid gap-16 md:grid-cols-2">
-          <section aria-labelledby="home-awards">
-            <SectionLabel id="home-awards">Awards</SectionLabel>
-            <div className="border-t border-line">
-              {site.awards.map((award) => (
-                <details
-                  key={award.title}
-                  className="award border-b border-line"
-                >
-                  <summary className="flex cursor-pointer items-start justify-between gap-6 py-4">
+          <div className="space-y-16">
+            <section aria-labelledby="home-awards">
+              <SectionLabel id="home-awards">Awards</SectionLabel>
+              <div className="border-t border-line">
+                {site.awards.map((award) => {
+                  const heading = (
                     <span>
-                      <span className="block">
-                        {award.place} · {award.title}
-                      </span>
+                      <span className="block">{award.title}</span>
                       <span className="block text-[15px] text-muted">
-                        {award.event} · {award.date}
+                        {award.date
+                          ? `${award.org} · ${award.date}`
+                          : award.org}
                       </span>
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="award-toggle text-muted"
+                  );
+                  return award.details ? (
+                    <details
+                      key={award.title}
+                      className="award border-b border-line"
                     >
-                      +
+                      <summary className="flex cursor-pointer items-start justify-between gap-6 py-4">
+                        {heading}
+                        <span
+                          aria-hidden="true"
+                          className="award-toggle text-muted"
+                        >
+                          +
+                        </span>
+                      </summary>
+                      <ul className="list-disc space-y-2 pb-5 pl-5 text-[15px] text-muted">
+                        {award.details.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  ) : (
+                    <div
+                      key={award.title}
+                      className="border-b border-line py-4"
+                    >
+                      {heading}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+            <section aria-labelledby="home-education">
+              <SectionLabel id="home-education">Education</SectionLabel>
+              <ul className="border-t border-line">
+                {site.education.map((entry) => (
+                  <li key={entry.school} className="border-b border-line py-4">
+                    <span className="block">{entry.credential}</span>
+                    <span className="block text-[15px] text-muted">
+                      {entry.school} · {entry.years}
                     </span>
-                  </summary>
-                  <ul className="list-disc space-y-2 pb-5 pl-5 text-[15px] text-muted">
-                    {award.details.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </details>
-              ))}
-            </div>
-          </section>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
           <section aria-labelledby="home-experience">
             <SectionLabel id="home-experience">Experience</SectionLabel>
             <p>{site.currently}</p>

@@ -107,6 +107,25 @@ describe("top-level pages", () => {
     expect(awards).toContain("Power BI");
   });
 
+  it("home lists the academic honours as awards", () => {
+    const awards = main(page("index")).split('id="home-awards"')[1]?.split("</section>")[0] ?? "";
+    expect(awards).toContain("Dean&#x27;s List");
+    expect(awards).toContain("Top 10% Student");
+    expect(awards).toContain("Ted Rogers School of Management");
+  });
+
+  it("education sits under awards on home, not on the experience page", () => {
+    const home = main(page("index"));
+    expect(home).toContain('id="home-education"');
+    expect(home.indexOf('id="home-education"')).toBeGreaterThan(home.indexOf('id="home-awards"'));
+    expect(home.split('id="home-education"')[1]).toContain("Toronto Metropolitan University");
+    expect(main(page("experience"))).not.toContain('id="education"');
+  });
+
+  it("serves the portrait at high quality", () => {
+    expect(main(page("index"))).toMatch(/portrait\.jpg[^"]*q=90/);
+  });
+
   it("home shows the portrait in the hero, awards instead of about", () => {
     const html = main(page("index"));
     expect(html).toMatch(/<img[^>]*alt="Matthew Koo[^"]*"[^>]*>/);

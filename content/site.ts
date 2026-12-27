@@ -13,10 +13,10 @@ export type Education = { school: string; credential: string; years: string };
 export type Link = { label: string; href: string };
 export type Award = {
   title: string;
-  event: string;
-  place: string;
-  date: string;
-  details: string[];
+  org: string;
+  date?: string;
+  // Optional points shown when the award is expanded.
+  details?: string[];
 };
 
 export const site = {
@@ -35,14 +35,21 @@ export const site = {
   },
   awards: [
     {
-      title: "Data Hero",
-      event: "Microsoft & Ontario Public Service Hackathon",
-      place: "3rd place",
+      title: "3rd place · Data Hero",
+      org: "Microsoft & Ontario Public Service Hackathon",
       date: "Dec 2025",
       details: [
         "Led a 10-person team to build 5+ Power BI dashboards from 100K+ records, telling a clear data story on the cost of living in Canada to executive judges.",
         "Worked from problem scoping through to the data pipeline in Python, SQL and Microsoft Fabric.",
       ],
+    },
+    {
+      title: "Dean's List",
+      org: "Toronto Metropolitan University",
+    },
+    {
+      title: "Top 10% Student",
+      org: "Ted Rogers School of Management",
     },
   ] satisfies Award[],
   email: "matthewkoo366@gmail.com",

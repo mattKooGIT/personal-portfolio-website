@@ -7,7 +7,7 @@ import { RiseWords } from "@/components/rise-words";
 
 export const metadata: Metadata = {
   title: "Experience",
-  description: `Experience, skills and education of ${site.name}.`,
+  description: `Experience and skills of ${site.name}.`,
 };
 
 export default function ExperiencePage() {
@@ -52,26 +52,6 @@ export default function ExperiencePage() {
               </div>
             ))}
           </div>
-        </section>
-
-        <section aria-labelledby="education" className="mt-20">
-          <SectionLabel id="education">Education</SectionLabel>
-          <ul className="border-t border-line">
-            {site.education.map((entry) => (
-              <li
-                key={entry.school}
-                className="grid gap-1 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:gap-8"
-              >
-                <p className="text-[15px] tabular-nums text-muted">
-                  {entry.years}
-                </p>
-                <div>
-                  <h3 className="text-lg">{entry.school}</h3>
-                  <p className="mt-1 text-muted">{entry.credential}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
       </Container>
     </PageSlide>
