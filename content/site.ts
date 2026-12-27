@@ -89,7 +89,7 @@ export const site = {
     },
     {
       label: "Design & Research",
-      items: ["Figma", "Miro", "User research", "AI-assisted prototyping"],
+      items: ["Figma", "Miro", "User research", "Prototyping"],
     },
     {
       label: "Data & Tools",
@@ -105,14 +105,12 @@ export const site = {
       ],
     },
     {
-      label: "AI & Automation",
+      label: "AI",
       items: [
         "Claude Code",
         "AI-assisted app development",
-        "OpenAI",
+        "OpenAI / Codex",
         "Microsoft Copilot",
-        "Selenium",
-        "Automated testing",
       ],
     },
   ] satisfies SkillGroup[],
